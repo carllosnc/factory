@@ -31,6 +31,10 @@ type RootStackParamList = {
   Alerts: undefined;
   Skeletons: undefined;
   Progress: undefined;
+  SegmentedControl: undefined;
+  SearchBar: undefined;
+  OtpInput: undefined;
+  EmptyState: undefined;
 };
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList, 'Home'>;
@@ -268,6 +272,42 @@ export const HomeScreen = () => {
           rightIcon={<Feather name="chevron-right" size={18} color={colors.muted} />}
           iconWrapper
           onPress={() => navigation.navigate('Progress')}
+          divider
+        />
+        <ListTile
+          title="Segmented Control"
+          subtitle="Animated sliding pill switcher"
+          leftIcon={<Feather name="sliders" size={18} color={colors.foreground} />}
+          rightIcon={<Feather name="chevron-right" size={18} color={colors.muted} />}
+          iconWrapper
+          onPress={() => navigation.navigate('SegmentedControl')}
+          divider
+        />
+        <ListTile
+          title="Search Bar"
+          subtitle="Search input with clear, cancel, and loading"
+          leftIcon={<Feather name="search" size={18} color={colors.foreground} />}
+          rightIcon={<Feather name="chevron-right" size={18} color={colors.muted} />}
+          iconWrapper
+          onPress={() => navigation.navigate('SearchBar')}
+          divider
+        />
+        <ListTile
+          title="OTP Input"
+          subtitle="Verification code and masked PIN boxes"
+          leftIcon={<Feather name="key" size={18} color={colors.foreground} />}
+          rightIcon={<Feather name="chevron-right" size={18} color={colors.muted} />}
+          iconWrapper
+          onPress={() => navigation.navigate('OtpInput')}
+          divider
+        />
+        <ListTile
+          title="Empty State"
+          subtitle="Zero-data layouts with icons and actions"
+          leftIcon={<Feather name="inbox" size={18} color={colors.foreground} />}
+          rightIcon={<Feather name="chevron-right" size={18} color={colors.muted} />}
+          iconWrapper
+          onPress={() => navigation.navigate('EmptyState')}
         />
 
       </ListTileGroup>

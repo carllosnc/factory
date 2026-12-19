@@ -28,6 +28,10 @@ import { SelectScreen } from './src/screens/SelectScreen';
 import { AlertScreen } from './src/screens/AlertScreen';
 import { SkeletonScreen } from './src/screens/SkeletonScreen';
 import { ProgressBarScreen } from './src/screens/ProgressBarScreen';
+import { SegmentedControlScreen } from './src/screens/SegmentedControlScreen';
+import { SearchBarScreen } from './src/screens/SearchBarScreen';
+import { OtpInputScreen } from './src/screens/OtpInputScreen';
+import { EmptyStateScreen } from './src/screens/EmptyStateScreen';
 import { customTransitionSpec, customIOSInterpolator, ThemeProvider, ToastProvider } from './src/factory';
 
 const Stack = createStackNavigator();
@@ -76,6 +80,10 @@ export default function App() {
               <Stack.Screen name="Alerts" component={AlertScreen} />
               <Stack.Screen name="Skeletons" component={SkeletonScreen} />
               <Stack.Screen name="Progress" component={ProgressBarScreen} />
+              <Stack.Screen name="SegmentedControl" component={SegmentedControlScreen} />
+              <Stack.Screen name="SearchBar" component={SearchBarScreen} />
+              <Stack.Screen name="OtpInput" component={OtpInputScreen} />
+              <Stack.Screen name="EmptyState" component={EmptyStateScreen} />
             </Stack.Navigator>
 
           </NavigationContainer>

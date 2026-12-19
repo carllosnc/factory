@@ -33,3 +33,7 @@ export * from './Select/Select';
 export * from './Alert/Alert';
 export * from './Skeleton/Skeleton';
 export * from './ProgressBar/ProgressBar';
+export * from './SegmentedControl/SegmentedControl';
+export * from './SearchBar/SearchBar';
+export * from './OtpInput/OtpInput';
+export * from './EmptyState/EmptyState';
