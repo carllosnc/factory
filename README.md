@@ -1,68 +1,105 @@
+![Factory — High-Performance React Native Design System](./assets/hero-banner.png)
+
 # Factory
 
-Factory is a premium UI component library for React Native, designed for high-performance interactions and sophisticated visual design. It leverages the power of React Native Skia for rendering and Reanimated for fluid, hardware-accelerated animations.
+**Skia and Reanimated UI components for React Native, copied directly into your project.**
 
-## Core Principles
+Factory is a React Native and Expo design system built on React Native Skia, Reanimated, and Gesture Handler. Add only the components you need with a lightweight CLI so the source code lives in your repository, compiles natively with your app's Metro and Babel setup, and stays free of `node_modules` worklet version clashes.
 
-- Performance: Utilizing Skia for complex UI elements to ensure 60/120 FPS rendering.
-- Interactivity: Deep integration with Reanimated and Gesture Handler for tactile feedback.
-- Consistency: A robust theme system with support for light and dark modes.
-- Professional Aesthetics: Carefully curated color palettes and typography.
+## Why Factory
 
-## Technical Stack
+- **You own the source code:** Components copy straight into your project (like shadcn/ui), making theme, spacing, and animation tweaks effortless.
+- **No native dependency lock-in:** Only install the extra Expo/React Native packages required by the components you choose.
+- **60/120 FPS graphics and motion:** React Native Skia handles crisp custom drawing while Reanimated and Gesture Handler drive fluid touch interactions and haptics.
+- **Light and dark theming built in:** Semantic color tokens (`primary`, `success`, `warning`, `error`, `base`), spacing, radii, and typography live in one editable file (`factory.ts`).
+- **Accessible and tested:** Semantic accessibility roles and states plus Jest + React Native Testing Library coverage across the entire library.
 
-- React Native: Foundation for cross-platform development.
-- Expo: Development environment and platform APIs.
-- React Native Skia: High-performance 2D graphics.
-- React Native Reanimated: Interaction and animation engine.
-- React Native Gesture Handler: Native touch handling.
-- TypeScript: Type-safe component APIs.
-- Bun: Fast package management and runtime.
+## Quick Start (CLI)
 
-## Component Library
+### 1. Initialize Factory in your Expo / React Native project
 
-The library includes a comprehensive set of building blocks:
+```bash
+bunx @carllosnc/factory init
+# or
+npx @carllosnc/factory init
+```
 
-- Navigation: BottomBar, Drawer, Tabs, Custom Page transitions.
-- Layout: Accordion, Header, Divider, ListTile.
-- Feedback: BottomSheet, Modal, Spinner, Toast, Typography.
-- Controls: Button, IconButton, Slider, Switch, Radio, Checkbox, Input.
+This creates `factory.json` and copies the base design tokens (`factory.ts`), `ThemeContext.tsx`, and `index.ts` into `src/factory/` (customizable with `--output`).
 
-## Getting Started
+### 2. Add the components you need
 
-### Prerequisites
+```bash
+# Add individual components (automatically includes internal dependencies)
+bunx @carllosnc/factory add button modal select
 
-- Bun installed on your machine.
-- Expo CLI.
+# Add every component in the registry
+bunx @carllosnc/factory add --all
 
-### Installation
+# Preview required native packages without auto-installing
+bunx @carllosnc/factory add bottom-sheet --no-install
 
-1. Install dependencies:
-   ```bash
-   bun install
-   ```
+# Include Jest unit tests (*.test.tsx)
+bunx @carllosnc/factory add button --tests
+```
 
-2. Start the development server:
-   ```bash
-   bun run start
-   ```
+### 3. Inspect and verify your setup
 
-### Running on Devices
+```bash
+bunx @carllosnc/factory list          # List all available components
+bunx @carllosnc/factory info select   # Inspect files, internal deps, and peer packages
+bunx @carllosnc/factory doctor        # Check Expo/RN deps, Babel Reanimated plugin, and files
+```
 
-- Android: `bun run android`
-- iOS: `bun run ios`
-- Web: `bun run web`
+Full CLI reference: [docs/CLI.md](./docs/CLI.md).
 
-## Project Structure
+### 4. Wrap your app and use a component
 
-- `src/factory`: Core design system, theme definitions, and component implementations.
-- `src/screens`: Showcase screens demonstrating component usage.
-- `assets`: Project-wide static assets.
+```tsx
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { ThemeProvider, ToastProvider, Button } from './src/factory';
 
-## Theming
+export default function App() {
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <ThemeProvider>
+        <ToastProvider>
+          <Button title="Continue" onPress={() => console.log('Pressed')} />
+        </ToastProvider>
+      </ThemeProvider>
+    </GestureHandlerRootView>
+  );
+}
+```
 
-Factory uses a centralized theme provider located in `src/factory/ThemeContext.tsx`. Themes are defined with semantic tokens (e.g., `surface`, `primary`, `onPrimary`) to ensure consistency across light and dark modes.
+Ensure `babel.config.js` includes `'react-native-reanimated/plugin'` as the **last** plugin.
 
-## Contributing
+## Component Library (32 UI Components + Transitions)
 
-Maintain code quality by following the established patterns in the existing components. Ensure all new components are documented and added to the showcase screens.
+| Category | Components |
+| :--- | :--- |
+| **Navigation** | `BottomBar`, `Drawer`, `Header`, `Tabs`, `IOSTransition` |
+| **Layout & Surfaces** | `Accordion` (`AccordionGroup`), `Card`, `Divider`, `EmptyState`, `ListTile` (`ListTileGroup`, `ListTileIcon`), `Page` |
+| **Controls & Forms** | `Button`, `Checkbox`, `Chip`, `IconButton`, `Input`, `OtpInput`, `Radio`, `SearchBar`, `SegmentedControl`, `Select`, `Slider`, `Switch` |
+| **Feedback & Display** | `Alert`, `Avatar` (`AvatarGroup`), `Badge`, `BottomSheet`, `Modal`, `ProgressBar` (`CircularProgress`), `Skeleton` (`SkeletonText`), `Spinner` (`LoadingOverlay`), `Text`, `Toast` (`ToastProvider`) |
+
+## Running the Local Showcase App
+
+```bash
+bun install
+bun run start     # Expo dev server
+bun run android   # Android native build
+bun run ios       # iOS native build
+bun run web       # Web preview
+```
+
+## Development & Verification
+
+```bash
+bun run typecheck   # TypeScript strict check
+bun run test        # Jest unit test suite
+bun run build:cli   # Regenerate registry.json and build exec/cli.js
+```
+
+## License
+
+[MIT](./LICENSE)

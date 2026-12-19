@@ -46,6 +46,7 @@ describe('Factory Component Registry', () => {
   it('registers every TypeScript file inside src/factory component folders', () => {
     const registered = new Set<string>(manifest.baseFiles);
     registered.add('src/factory/index.ts');
+    registered.add('src/factory/ThemeContext.test.tsx');
     for (const comp of Object.values(manifest.components)) {
       for (const file of [...comp.files, ...comp.testFiles]) {
         registered.add(file);

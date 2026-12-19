@@ -86,7 +86,6 @@ export const uiColors = {
     success: colors.success.t600,
     warning: colors.warning.t600,
     error: colors.error.t600,
-    warning: colors.warning.t600,
     accent: colors.base.t900,
   },
 
@@ -105,7 +104,6 @@ export const uiColors = {
     success: colors.success.t500,
     warning: colors.warning.t500,
     error: colors.error.t500,
-    warning: colors.warning.t500,
     accent: colors.base.t50,
   }
 } as const;

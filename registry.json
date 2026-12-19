@@ -33,6 +33,76 @@
         "./Accordion/Accordion"
       ]
     },
+    "alert": {
+      "name": "Alert",
+      "dir": "Alert",
+      "files": [
+        "src/factory/Alert/Alert.styles.ts",
+        "src/factory/Alert/Alert.tsx"
+      ],
+      "testFiles": [
+        "src/factory/Alert/Alert.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [
+        "text"
+      ],
+      "dependencies": [
+        "@expo/vector-icons"
+      ],
+      "exports": [
+        "./Alert/Alert"
+      ]
+    },
+    "avatar": {
+      "name": "Avatar",
+      "dir": "Avatar",
+      "files": [
+        "src/factory/Avatar/Avatar.styles.ts",
+        "src/factory/Avatar/Avatar.tsx"
+      ],
+      "testFiles": [
+        "src/factory/Avatar/Avatar.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [
+        "text"
+      ],
+      "dependencies": [
+        "@expo/vector-icons"
+      ],
+      "exports": [
+        "./Avatar/Avatar"
+      ]
+    },
+    "badge": {
+      "name": "Badge",
+      "dir": "Badge",
+      "files": [
+        "src/factory/Badge/Badge.styles.ts",
+        "src/factory/Badge/Badge.tsx"
+      ],
+      "testFiles": [
+        "src/factory/Badge/Badge.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [
+        "text"
+      ],
+      "dependencies": [],
+      "exports": [
+        "./Badge/Badge"
+      ]
+    },
     "bottom-bar": {
       "name": "BottomBar",
       "dir": "BottomBar",
@@ -110,6 +180,31 @@
         "./Button/useButton"
       ]
     },
+    "card": {
+      "name": "Card",
+      "dir": "Card",
+      "files": [
+        "src/factory/Card/Card.styles.ts",
+        "src/factory/Card/Card.tsx"
+      ],
+      "testFiles": [
+        "src/factory/Card/Card.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [
+        "text"
+      ],
+      "dependencies": [
+        "expo-haptics",
+        "react-native-reanimated"
+      ],
+      "exports": [
+        "./Card/Card"
+      ]
+    },
     "checkbox": {
       "name": "Checkbox",
       "dir": "Checkbox",
@@ -134,6 +229,32 @@
       ],
       "exports": [
         "./Checkbox/Checkbox"
+      ]
+    },
+    "chip": {
+      "name": "Chip",
+      "dir": "Chip",
+      "files": [
+        "src/factory/Chip/Chip.styles.ts",
+        "src/factory/Chip/Chip.tsx"
+      ],
+      "testFiles": [
+        "src/factory/Chip/Chip.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [
+        "text"
+      ],
+      "dependencies": [
+        "@expo/vector-icons",
+        "expo-haptics",
+        "react-native-reanimated"
+      ],
+      "exports": [
+        "./Chip/Chip"
       ]
     },
     "divider": {
@@ -184,6 +305,32 @@
         "./Drawer/Drawer"
       ]
     },
+    "empty-state": {
+      "name": "EmptyState",
+      "dir": "EmptyState",
+      "files": [
+        "src/factory/EmptyState/EmptyState.styles.ts",
+        "src/factory/EmptyState/EmptyState.tsx"
+      ],
+      "testFiles": [
+        "src/factory/EmptyState/EmptyState.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [
+        "button",
+        "text"
+      ],
+      "dependencies": [
+        "@expo/vector-icons",
+        "react-native-reanimated"
+      ],
+      "exports": [
+        "./EmptyState/EmptyState"
+      ]
+    },
     "header": {
       "name": "Header",
       "dir": "Header",
@@ -232,8 +379,7 @@
         "react-native-reanimated"
       ],
       "exports": [
-        "./IconButton/IconButton",
-        "./IconButton/IconButton.styles"
+        "./IconButton/IconButton"
       ]
     },
     "input": {
@@ -327,6 +473,31 @@
         "./Modal/Modal"
       ]
     },
+    "otp-input": {
+      "name": "OtpInput",
+      "dir": "OtpInput",
+      "files": [
+        "src/factory/OtpInput/OtpInput.styles.ts",
+        "src/factory/OtpInput/OtpInput.tsx"
+      ],
+      "testFiles": [
+        "src/factory/OtpInput/OtpInput.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [
+        "text"
+      ],
+      "dependencies": [
+        "expo-haptics",
+        "react-native-reanimated"
+      ],
+      "exports": [
+        "./OtpInput/OtpInput"
+      ]
+    },
     "page": {
       "name": "Page",
       "dir": "Page",
@@ -345,6 +516,30 @@
       "dependencies": [],
       "exports": [
         "./Page/Page"
+      ]
+    },
+    "progress-bar": {
+      "name": "ProgressBar",
+      "dir": "ProgressBar",
+      "files": [
+        "src/factory/ProgressBar/ProgressBar.styles.ts",
+        "src/factory/ProgressBar/ProgressBar.tsx"
+      ],
+      "testFiles": [
+        "src/factory/ProgressBar/ProgressBar.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [
+        "text"
+      ],
+      "dependencies": [
+        "react-native-reanimated"
+      ],
+      "exports": [
+        "./ProgressBar/ProgressBar"
       ]
     },
     "radio": {
@@ -369,6 +564,104 @@
       ],
       "exports": [
         "./Radio/Radio"
+      ]
+    },
+    "search-bar": {
+      "name": "SearchBar",
+      "dir": "SearchBar",
+      "files": [
+        "src/factory/SearchBar/SearchBar.styles.ts",
+        "src/factory/SearchBar/SearchBar.tsx"
+      ],
+      "testFiles": [
+        "src/factory/SearchBar/SearchBar.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [
+        "text"
+      ],
+      "dependencies": [
+        "@expo/vector-icons",
+        "react-native-reanimated"
+      ],
+      "exports": [
+        "./SearchBar/SearchBar"
+      ]
+    },
+    "segmented-control": {
+      "name": "SegmentedControl",
+      "dir": "SegmentedControl",
+      "files": [
+        "src/factory/SegmentedControl/SegmentedControl.styles.ts",
+        "src/factory/SegmentedControl/SegmentedControl.tsx"
+      ],
+      "testFiles": [
+        "src/factory/SegmentedControl/SegmentedControl.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [
+        "text"
+      ],
+      "dependencies": [
+        "expo-haptics",
+        "react-native-reanimated"
+      ],
+      "exports": [
+        "./SegmentedControl/SegmentedControl"
+      ]
+    },
+    "select": {
+      "name": "Select",
+      "dir": "Select",
+      "files": [
+        "src/factory/Select/Select.styles.ts",
+        "src/factory/Select/Select.tsx"
+      ],
+      "testFiles": [
+        "src/factory/Select/Select.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [
+        "bottom-sheet",
+        "text"
+      ],
+      "dependencies": [
+        "@expo/vector-icons",
+        "expo-haptics"
+      ],
+      "exports": [
+        "./Select/Select"
+      ]
+    },
+    "skeleton": {
+      "name": "Skeleton",
+      "dir": "Skeleton",
+      "files": [
+        "src/factory/Skeleton/Skeleton.styles.ts",
+        "src/factory/Skeleton/Skeleton.tsx"
+      ],
+      "testFiles": [
+        "src/factory/Skeleton/Skeleton.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [],
+      "dependencies": [
+        "react-native-reanimated"
+      ],
+      "exports": [
+        "./Skeleton/Skeleton"
       ]
     },
     "slider": {
@@ -405,6 +698,7 @@
         "src/factory/Spinner/Spinner.tsx"
       ],
       "testFiles": [
+        "src/factory/Spinner/LoadingOverlay.test.tsx",
         "src/factory/Spinner/Spinner.test.tsx"
       ],
       "baseDependencies": [
