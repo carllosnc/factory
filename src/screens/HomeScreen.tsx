@@ -23,6 +23,18 @@ type RootStackParamList = {
   Accordions: undefined;
   Toasts: undefined;
   Modal: undefined;
+  Cards: undefined;
+  Avatars: undefined;
+  Badges: undefined;
+  Chips: undefined;
+  Select: undefined;
+  Alerts: undefined;
+  Skeletons: undefined;
+  Progress: undefined;
+  SegmentedControl: undefined;
+  SearchBar: undefined;
+  OtpInput: undefined;
+  EmptyState: undefined;
 };
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList, 'Home'>;
@@ -188,6 +200,114 @@ export const HomeScreen = () => {
           rightIcon={<Feather name="chevron-right" size={18} color={colors.muted} />}
           iconWrapper
           onPress={() => navigation.navigate('Modal')}
+          divider
+        />
+        <ListTile
+          title="Cards"
+          subtitle="Elevated, outlined, and filled containers"
+          leftIcon={<Feather name="credit-card" size={18} color={colors.foreground} />}
+          rightIcon={<Feather name="chevron-right" size={18} color={colors.muted} />}
+          iconWrapper
+          onPress={() => navigation.navigate('Cards')}
+          divider
+        />
+        <ListTile
+          title="Avatars"
+          subtitle="Photos, initials, status dots, and groups"
+          leftIcon={<Feather name="user" size={18} color={colors.foreground} />}
+          rightIcon={<Feather name="chevron-right" size={18} color={colors.muted} />}
+          iconWrapper
+          onPress={() => navigation.navigate('Avatars')}
+          divider
+        />
+        <ListTile
+          title="Badges"
+          subtitle="Semantic pills, dots, and numeric counts"
+          leftIcon={<Feather name="award" size={18} color={colors.foreground} />}
+          rightIcon={<Feather name="chevron-right" size={18} color={colors.muted} />}
+          iconWrapper
+          onPress={() => navigation.navigate('Badges')}
+          divider
+        />
+        <ListTile
+          title="Chips"
+          subtitle="Selectable and removable filter pills"
+          leftIcon={<Feather name="tag" size={18} color={colors.foreground} />}
+          rightIcon={<Feather name="chevron-right" size={18} color={colors.muted} />}
+          iconWrapper
+          onPress={() => navigation.navigate('Chips')}
+          divider
+        />
+        <ListTile
+          title="Select"
+          subtitle="Single and multi-choice bottom sheet pickers"
+          leftIcon={<Feather name="chevron-down" size={18} color={colors.foreground} />}
+          rightIcon={<Feather name="chevron-right" size={18} color={colors.muted} />}
+          iconWrapper
+          onPress={() => navigation.navigate('Select')}
+          divider
+        />
+        <ListTile
+          title="Alerts"
+          subtitle="Inline info, success, warning, and error banners"
+          leftIcon={<Feather name="alert-circle" size={18} color={colors.foreground} />}
+          rightIcon={<Feather name="chevron-right" size={18} color={colors.muted} />}
+          iconWrapper
+          onPress={() => navigation.navigate('Alerts')}
+          divider
+        />
+        <ListTile
+          title="Skeletons"
+          subtitle="Animated shimmer loading placeholders"
+          leftIcon={<Feather name="box" size={18} color={colors.foreground} />}
+          rightIcon={<Feather name="chevron-right" size={18} color={colors.muted} />}
+          iconWrapper
+          onPress={() => navigation.navigate('Skeletons')}
+          divider
+        />
+        <ListTile
+          title="Progress"
+          subtitle="Linear progress bars and circular rings"
+          leftIcon={<Feather name="activity" size={18} color={colors.foreground} />}
+          rightIcon={<Feather name="chevron-right" size={18} color={colors.muted} />}
+          iconWrapper
+          onPress={() => navigation.navigate('Progress')}
+          divider
+        />
+        <ListTile
+          title="Segmented Control"
+          subtitle="Animated sliding pill switcher"
+          leftIcon={<Feather name="sliders" size={18} color={colors.foreground} />}
+          rightIcon={<Feather name="chevron-right" size={18} color={colors.muted} />}
+          iconWrapper
+          onPress={() => navigation.navigate('SegmentedControl')}
+          divider
+        />
+        <ListTile
+          title="Search Bar"
+          subtitle="Search input with clear, cancel, and loading"
+          leftIcon={<Feather name="search" size={18} color={colors.foreground} />}
+          rightIcon={<Feather name="chevron-right" size={18} color={colors.muted} />}
+          iconWrapper
+          onPress={() => navigation.navigate('SearchBar')}
+          divider
+        />
+        <ListTile
+          title="OTP Input"
+          subtitle="Verification code and masked PIN boxes"
+          leftIcon={<Feather name="key" size={18} color={colors.foreground} />}
+          rightIcon={<Feather name="chevron-right" size={18} color={colors.muted} />}
+          iconWrapper
+          onPress={() => navigation.navigate('OtpInput')}
+          divider
+        />
+        <ListTile
+          title="Empty State"
+          subtitle="Zero-data layouts with icons and actions"
+          leftIcon={<Feather name="inbox" size={18} color={colors.foreground} />}
+          rightIcon={<Feather name="chevron-right" size={18} color={colors.muted} />}
+          iconWrapper
+          onPress={() => navigation.navigate('EmptyState')}
         />
 
       </ListTileGroup>

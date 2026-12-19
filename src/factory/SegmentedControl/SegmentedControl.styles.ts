@@ -1,0 +1,90 @@
+import { StyleSheet } from 'react-native';
+import { rounded, spacing, ThemeColors, typography } from '../factory';
+
+export const SEGMENTED_SIZES = {
+  sm: {
+    height: 34,
+    fontSize: 13,
+    iconSize: 14,
+  },
+  md: {
+    height: 40,
+    fontSize: 14,
+    iconSize: 16,
+  },
+} as const;
+
+export type SegmentedControlSize = keyof typeof SEGMENTED_SIZES;
+
+export const SEGMENTED_TRACK_PADDING = spacing.s3; // 4px
+export const SEGMENTED_SPRING_CONFIG = {
+  damping: 22,
+  stiffness: 280,
+};
+
+export const createStyles = (colors: ThemeColors, isDark: boolean) =>
+  StyleSheet.create({
+    wrapper: {
+      width: '100%',
+      gap: spacing.s3,
+    },
+    track: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      position: 'relative',
+      width: '100%',
+      padding: SEGMENTED_TRACK_PADDING,
+      borderRadius: rounded.lg, // 12px outer = 8px thumb + 4px padding
+      backgroundColor: isDark ? colors.surfaceLight : colors.surface,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+    trackError: {
+      borderWidth: 1.5,
+      borderColor: colors.error,
+    },
+    trackDisabled: {
+      opacity: 0.45,
+    },
+    thumb: {
+      position: 'absolute',
+      top: SEGMENTED_TRACK_PADDING,
+      bottom: SEGMENTED_TRACK_PADDING,
+      left: SEGMENTED_TRACK_PADDING,
+      borderRadius: rounded.md, // 8px concentric inner radius
+      backgroundColor: isDark ? colors.surface : colors.surfaceLight,
+      borderWidth: isDark ? 1 : 0,
+      borderColor: isDark ? colors.border : 'transparent',
+      shadowColor: '#0f172a',
+      shadowOffset: { width: 0, height: 1 },
+      shadowOpacity: isDark ? 0 : 0.08,
+      shadowRadius: 3,
+      elevation: isDark ? 0 : 1,
+    },
+    segment: {
+      flex: 1,
+      height: '100%',
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: spacing.s3,
+      paddingHorizontal: spacing.s4,
+      zIndex: 1,
+    },
+    segmentDisabled: {
+      opacity: 0.45,
+    },
+    label: {
+      fontWeight: '500',
+      color: colors.muted,
+    },
+    activeLabel: {
+      fontWeight: '600',
+      color: colors.foreground,
+    },
+    errorText: {
+      fontSize: typography.xs,
+      color: colors.error,
+      marginLeft: 2,
+    },
+  });

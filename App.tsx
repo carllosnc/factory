@@ -20,6 +20,18 @@ import { DrawerScreen } from './src/screens/DrawerScreen';
 import { AccordionScreen } from './src/screens/AccordionScreen';
 import { ToastScreen } from './src/screens/ToastScreen';
 import { ModalScreen } from './src/screens/ModalScreen';
+import { CardScreen } from './src/screens/CardScreen';
+import { AvatarScreen } from './src/screens/AvatarScreen';
+import { BadgeScreen } from './src/screens/BadgeScreen';
+import { ChipScreen } from './src/screens/ChipScreen';
+import { SelectScreen } from './src/screens/SelectScreen';
+import { AlertScreen } from './src/screens/AlertScreen';
+import { SkeletonScreen } from './src/screens/SkeletonScreen';
+import { ProgressBarScreen } from './src/screens/ProgressBarScreen';
+import { SegmentedControlScreen } from './src/screens/SegmentedControlScreen';
+import { SearchBarScreen } from './src/screens/SearchBarScreen';
+import { OtpInputScreen } from './src/screens/OtpInputScreen';
+import { EmptyStateScreen } from './src/screens/EmptyStateScreen';
 import { customTransitionSpec, customIOSInterpolator, ThemeProvider, ToastProvider } from './src/factory';
 
 const Stack = createStackNavigator();
@@ -60,6 +72,18 @@ export default function App() {
               <Stack.Screen name="Accordions" component={AccordionScreen} />
               <Stack.Screen name="Toasts" component={ToastScreen} />
               <Stack.Screen name="Modal" component={ModalScreen} />
+              <Stack.Screen name="Cards" component={CardScreen} />
+              <Stack.Screen name="Avatars" component={AvatarScreen} />
+              <Stack.Screen name="Badges" component={BadgeScreen} />
+              <Stack.Screen name="Chips" component={ChipScreen} />
+              <Stack.Screen name="Select" component={SelectScreen} />
+              <Stack.Screen name="Alerts" component={AlertScreen} />
+              <Stack.Screen name="Skeletons" component={SkeletonScreen} />
+              <Stack.Screen name="Progress" component={ProgressBarScreen} />
+              <Stack.Screen name="SegmentedControl" component={SegmentedControlScreen} />
+              <Stack.Screen name="SearchBar" component={SearchBarScreen} />
+              <Stack.Screen name="OtpInput" component={OtpInputScreen} />
+              <Stack.Screen name="EmptyState" component={EmptyStateScreen} />
             </Stack.Navigator>
 
           </NavigationContainer>

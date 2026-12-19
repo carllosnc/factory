@@ -1,0 +1,165 @@
+import { StyleSheet } from 'react-native';
+import { rounded, spacing, ThemeColors, typography } from '../factory';
+
+export const createStyles = (colors: ThemeColors) =>
+  StyleSheet.create({
+    container: {
+      marginBottom: spacing.s7,
+      gap: spacing.s3,
+    },
+    label: {
+      fontSize: typography.xs,
+      fontWeight: '500',
+      color: colors.muted,
+      marginLeft: 2,
+    },
+    trigger: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      minHeight: 48,
+      backgroundColor: colors.surface,
+      borderRadius: rounded.md,
+      borderWidth: 1.5,
+      borderColor: colors.border,
+      paddingHorizontal: spacing.s7,
+      gap: spacing.s5,
+    },
+    triggerFocused: {
+      borderColor: colors.primary,
+    },
+    triggerError: {
+      borderColor: colors.error,
+    },
+    triggerDisabled: {
+      opacity: 0.5,
+    },
+    triggerText: {
+      flex: 1,
+      fontSize: typography.sm,
+      color: colors.foreground,
+    },
+    triggerPlaceholder: {
+      color: colors.muted,
+    },
+    errorText: {
+      fontSize: typography.xs,
+      color: colors.error,
+      marginTop: 2,
+      marginLeft: 2,
+    },
+    sheetHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      marginBottom: spacing.s6,
+      gap: spacing.s5,
+    },
+    sheetTitle: {
+      flex: 1,
+      color: colors.foreground,
+    },
+    sheetActions: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.s5,
+    },
+    doneButton: {
+      paddingHorizontal: spacing.s5,
+      paddingVertical: spacing.s3,
+      borderRadius: rounded.full,
+      backgroundColor: colors.primary,
+    },
+    doneButtonText: {
+      fontSize: typography.xs,
+      fontWeight: '600',
+      color: colors.onPrimary,
+    },
+    closeButton: {
+      width: 32,
+      height: 32,
+      borderRadius: rounded.full,
+      backgroundColor: colors.surfaceVariant,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    searchContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      height: 42,
+      borderRadius: rounded.md,
+      backgroundColor: colors.background,
+      borderWidth: 1,
+      borderColor: colors.border,
+      paddingHorizontal: spacing.s6,
+      marginBottom: spacing.s6,
+      gap: spacing.s4,
+    },
+    searchInput: {
+      flex: 1,
+      height: '100%',
+      color: colors.foreground,
+      fontSize: typography.sm,
+      padding: 0,
+    },
+    optionsList: {
+      flex: 1,
+    },
+    optionRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingVertical: spacing.s6,
+      paddingHorizontal: spacing.s5,
+      borderRadius: rounded.md,
+      gap: spacing.s5,
+    },
+    optionRowSelected: {
+      backgroundColor: colors.surfaceVariant,
+    },
+    optionRowDisabled: {
+      opacity: 0.45,
+    },
+    optionIcon: {
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    optionContent: {
+      flex: 1,
+      gap: spacing.s2,
+    },
+    optionLabel: {
+      fontSize: typography.base,
+      fontWeight: '500',
+      color: colors.foreground,
+    },
+    optionLabelSelected: {
+      color: colors.primary,
+      fontWeight: '600',
+    },
+    optionSubtitle: {
+      fontSize: typography.xs,
+      color: colors.muted,
+    },
+    checkBox: {
+      width: 22,
+      height: 22,
+      borderRadius: rounded.sm,
+      borderWidth: 1.5,
+      borderColor: colors.border,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    checkBoxSelected: {
+      backgroundColor: colors.primary,
+      borderColor: colors.primary,
+    },
+    emptyContainer: {
+      paddingVertical: spacing.s10,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    emptyText: {
+      fontSize: typography.sm,
+      color: colors.muted,
+    },
+  });
