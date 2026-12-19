@@ -1,0 +1,521 @@
+{
+  "$schema": "factory-registry/v1",
+  "name": "@carllosnc/factory",
+  "version": "0.0.1",
+  "baseFiles": [
+    "src/factory/factory.ts",
+    "src/factory/ThemeContext.tsx"
+  ],
+  "components": {
+    "accordion": {
+      "name": "Accordion",
+      "dir": "Accordion",
+      "files": [
+        "src/factory/Accordion/Accordion.styles.ts",
+        "src/factory/Accordion/Accordion.tsx"
+      ],
+      "testFiles": [
+        "src/factory/Accordion/Accordion.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [
+        "text"
+      ],
+      "dependencies": [
+        "@expo/vector-icons",
+        "expo-haptics",
+        "react-native-reanimated"
+      ],
+      "exports": [
+        "./Accordion/Accordion"
+      ]
+    },
+    "bottom-bar": {
+      "name": "BottomBar",
+      "dir": "BottomBar",
+      "files": [
+        "src/factory/BottomBar/BottomBar.styles.ts",
+        "src/factory/BottomBar/BottomBar.tsx"
+      ],
+      "testFiles": [
+        "src/factory/BottomBar/BottomBar.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [],
+      "dependencies": [
+        "@expo/vector-icons",
+        "expo-haptics",
+        "react-native-reanimated",
+        "react-native-safe-area-context"
+      ],
+      "exports": [
+        "./BottomBar/BottomBar"
+      ]
+    },
+    "bottom-sheet": {
+      "name": "BottomSheet",
+      "dir": "BottomSheet",
+      "files": [
+        "src/factory/BottomSheet/BottomSheet.styles.ts",
+        "src/factory/BottomSheet/BottomSheet.tsx",
+        "src/factory/BottomSheet/useBottomSheet.ts"
+      ],
+      "testFiles": [
+        "src/factory/BottomSheet/BottomSheet.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [],
+      "dependencies": [
+        "react-native-gesture-handler",
+        "react-native-reanimated"
+      ],
+      "exports": [
+        "./BottomSheet/BottomSheet"
+      ]
+    },
+    "button": {
+      "name": "Button",
+      "dir": "Button",
+      "files": [
+        "src/factory/Button/Button.styles.ts",
+        "src/factory/Button/Button.tsx",
+        "src/factory/Button/useButton.ts"
+      ],
+      "testFiles": [
+        "src/factory/Button/Button.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [
+        "text"
+      ],
+      "dependencies": [
+        "@shopify/react-native-skia",
+        "expo-haptics",
+        "react-native-reanimated"
+      ],
+      "exports": [
+        "./Button/Button",
+        "./Button/useButton"
+      ]
+    },
+    "checkbox": {
+      "name": "Checkbox",
+      "dir": "Checkbox",
+      "files": [
+        "src/factory/Checkbox/Checkbox.styles.ts",
+        "src/factory/Checkbox/Checkbox.tsx"
+      ],
+      "testFiles": [
+        "src/factory/Checkbox/Checkbox.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [
+        "text"
+      ],
+      "dependencies": [
+        "@expo/vector-icons",
+        "expo-haptics",
+        "react-native-reanimated"
+      ],
+      "exports": [
+        "./Checkbox/Checkbox"
+      ]
+    },
+    "divider": {
+      "name": "Divider",
+      "dir": "Divider",
+      "files": [
+        "src/factory/Divider/Divider.styles.ts",
+        "src/factory/Divider/Divider.tsx"
+      ],
+      "testFiles": [
+        "src/factory/Divider/Divider.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [
+        "text"
+      ],
+      "dependencies": [],
+      "exports": [
+        "./Divider/Divider"
+      ]
+    },
+    "drawer": {
+      "name": "Drawer",
+      "dir": "Drawer",
+      "files": [
+        "src/factory/Drawer/Drawer.styles.ts",
+        "src/factory/Drawer/Drawer.tsx",
+        "src/factory/Drawer/useDrawer.ts"
+      ],
+      "testFiles": [
+        "src/factory/Drawer/Drawer.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [],
+      "dependencies": [
+        "expo-status-bar",
+        "react-native-gesture-handler",
+        "react-native-reanimated",
+        "react-native-safe-area-context"
+      ],
+      "exports": [
+        "./Drawer/Drawer"
+      ]
+    },
+    "header": {
+      "name": "Header",
+      "dir": "Header",
+      "files": [
+        "src/factory/Header/Header.styles.ts",
+        "src/factory/Header/Header.tsx",
+        "src/factory/Header/useHeader.ts"
+      ],
+      "testFiles": [
+        "src/factory/Header/Header.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [],
+      "dependencies": [
+        "@expo/vector-icons",
+        "expo-status-bar"
+      ],
+      "exports": [
+        "./Header/Header",
+        "./Header/useHeader"
+      ]
+    },
+    "icon-button": {
+      "name": "IconButton",
+      "dir": "IconButton",
+      "files": [
+        "src/factory/IconButton/IconButton.styles.ts",
+        "src/factory/IconButton/IconButton.tsx"
+      ],
+      "testFiles": [
+        "src/factory/IconButton/IconButton.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [
+        "text"
+      ],
+      "dependencies": [
+        "@shopify/react-native-skia",
+        "expo-haptics",
+        "react-native-reanimated"
+      ],
+      "exports": [
+        "./IconButton/IconButton",
+        "./IconButton/IconButton.styles"
+      ]
+    },
+    "input": {
+      "name": "Input",
+      "dir": "Input",
+      "files": [
+        "src/factory/Input/Input.styles.ts",
+        "src/factory/Input/Input.tsx"
+      ],
+      "testFiles": [
+        "src/factory/Input/Input.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [
+        "text"
+      ],
+      "dependencies": [
+        "react-native-reanimated"
+      ],
+      "exports": [
+        "./Input/Input"
+      ]
+    },
+    "ios-transition": {
+      "name": "IOSTransition",
+      "dir": "transitions",
+      "files": [
+        "src/factory/transitions/iosTransition.ts"
+      ],
+      "testFiles": [],
+      "baseDependencies": [],
+      "registryDependencies": [],
+      "dependencies": [
+        "@react-navigation/stack"
+      ],
+      "exports": [
+        "./transitions/iosTransition"
+      ]
+    },
+    "list-tile": {
+      "name": "ListTile",
+      "dir": "ListTile",
+      "files": [
+        "src/factory/ListTile/ListTile.styles.ts",
+        "src/factory/ListTile/ListTile.tsx"
+      ],
+      "testFiles": [
+        "src/factory/ListTile/ListTile.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [
+        "text"
+      ],
+      "dependencies": [
+        "expo-haptics",
+        "react-native-reanimated"
+      ],
+      "exports": [
+        "./ListTile/ListTile"
+      ]
+    },
+    "modal": {
+      "name": "Modal",
+      "dir": "Modal",
+      "files": [
+        "src/factory/Modal/Modal.styles.ts",
+        "src/factory/Modal/Modal.tsx",
+        "src/factory/Modal/useModal.ts"
+      ],
+      "testFiles": [
+        "src/factory/Modal/Modal.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [
+        "text"
+      ],
+      "dependencies": [
+        "@expo/vector-icons",
+        "react-native-reanimated"
+      ],
+      "exports": [
+        "./Modal/Modal"
+      ]
+    },
+    "page": {
+      "name": "Page",
+      "dir": "Page",
+      "files": [
+        "src/factory/Page/Page.styles.ts",
+        "src/factory/Page/Page.tsx"
+      ],
+      "testFiles": [
+        "src/factory/Page/Page.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [],
+      "dependencies": [],
+      "exports": [
+        "./Page/Page"
+      ]
+    },
+    "radio": {
+      "name": "Radio",
+      "dir": "Radio",
+      "files": [
+        "src/factory/Radio/Radio.tsx"
+      ],
+      "testFiles": [
+        "src/factory/Radio/Radio.test.tsx"
+      ],
+      "baseDependencies": [
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [
+        "checkbox",
+        "text"
+      ],
+      "dependencies": [
+        "expo-haptics",
+        "react-native-reanimated"
+      ],
+      "exports": [
+        "./Radio/Radio"
+      ]
+    },
+    "slider": {
+      "name": "Slider",
+      "dir": "Slider",
+      "files": [
+        "src/factory/Slider/Slider.styles.ts",
+        "src/factory/Slider/Slider.tsx",
+        "src/factory/Slider/useSlider.ts"
+      ],
+      "testFiles": [
+        "src/factory/Slider/Slider.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [],
+      "dependencies": [
+        "@shopify/react-native-skia",
+        "expo-haptics",
+        "react-native-gesture-handler",
+        "react-native-reanimated"
+      ],
+      "exports": [
+        "./Slider/Slider"
+      ]
+    },
+    "spinner": {
+      "name": "Spinner",
+      "dir": "Spinner",
+      "files": [
+        "src/factory/Spinner/LoadingOverlay.tsx",
+        "src/factory/Spinner/Spinner.tsx"
+      ],
+      "testFiles": [
+        "src/factory/Spinner/Spinner.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [
+        "text"
+      ],
+      "dependencies": [
+        "@shopify/react-native-skia",
+        "react-native-reanimated"
+      ],
+      "exports": [
+        "./Spinner/Spinner",
+        "./Spinner/LoadingOverlay"
+      ]
+    },
+    "switch": {
+      "name": "Switch",
+      "dir": "Switch",
+      "files": [
+        "src/factory/Switch/Switch.styles.ts",
+        "src/factory/Switch/Switch.tsx"
+      ],
+      "testFiles": [
+        "src/factory/Switch/Switch.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [
+        "text"
+      ],
+      "dependencies": [
+        "expo-haptics",
+        "react-native-reanimated"
+      ],
+      "exports": [
+        "./Switch/Switch"
+      ]
+    },
+    "tabs": {
+      "name": "Tabs",
+      "dir": "Tabs",
+      "files": [
+        "src/factory/Tabs/Tabs.styles.ts",
+        "src/factory/Tabs/Tabs.tsx"
+      ],
+      "testFiles": [
+        "src/factory/Tabs/Tabs.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [
+        "text"
+      ],
+      "dependencies": [
+        "expo-haptics",
+        "react-native-reanimated"
+      ],
+      "exports": [
+        "./Tabs/Tabs"
+      ]
+    },
+    "text": {
+      "name": "Text",
+      "dir": "Text",
+      "files": [
+        "src/factory/Text/Text.tsx"
+      ],
+      "testFiles": [
+        "src/factory/Text/Text.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [],
+      "dependencies": [],
+      "exports": [
+        "./Text/Text"
+      ]
+    },
+    "toast": {
+      "name": "Toast",
+      "dir": "Toast",
+      "files": [
+        "src/factory/Toast/Toast.styles.ts",
+        "src/factory/Toast/Toast.tsx",
+        "src/factory/Toast/useToast.ts"
+      ],
+      "testFiles": [
+        "src/factory/Toast/Toast.test.tsx"
+      ],
+      "baseDependencies": [
+        "factory.ts",
+        "ThemeContext.tsx"
+      ],
+      "registryDependencies": [],
+      "dependencies": [
+        "@expo/vector-icons",
+        "@shopify/react-native-skia",
+        "react-native-reanimated"
+      ],
+      "exports": [
+        "./Toast/Toast"
+      ]
+    }
+  }
+}
