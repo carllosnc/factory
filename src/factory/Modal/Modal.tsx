@@ -58,7 +58,7 @@ export const Modal = ({
           <Animated.View style={[styles.overlay, animatedOverlayStyle]} />
         </Pressable>
 
-        <View style={styles.overlay} pointerEvents="box-none">
+        <View style={styles.centeredView} pointerEvents="box-none">
           <Animated.View style={[styles.modalContainer, animatedModalStyle]}>
             {title && (
               <View style={styles.header}>

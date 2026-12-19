@@ -4,8 +4,11 @@ import { ThemeColors, spacing, rounded } from '../factory';
 export const createStyles = (colors: ThemeColors) =>
   StyleSheet.create({
     overlay: {
+      ...StyleSheet.absoluteFill,
+      backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    },
+    centeredView: {
       flex: 1,
-      backgroundColor: 'rgba(0, 0, 0, 0.4)',
       justifyContent: 'center',
       alignItems: 'center',
       padding: spacing.s7,
