@@ -41,6 +41,20 @@ export const colors = {
     t950: '#4c0519',
   },
 
+  warning: {
+    t50: '#fffbeb',
+    t100: '#fef3c7',
+    t200: '#fde68a',
+    t300: '#fcd34d',
+    t400: '#fbbf24',
+    t500: '#f59e0b',
+    t600: '#d97706',
+    t700: '#b45309',
+    t800: '#92400e',
+    t900: '#78350f',
+    t950: '#451a03',
+  },
+
   base: {
     t50: '#f8fafc',
     t100: '#f1f5f9',
@@ -70,6 +84,7 @@ export const uiColors = {
     primary: colors.primary.t600,
     onPrimary: colors.primary.t50,
     success: colors.success.t600,
+    warning: colors.warning.t600,
     error: colors.error.t600,
     accent: colors.base.t900,
   },
@@ -87,6 +102,7 @@ export const uiColors = {
     primary: colors.primary.t500,
     onPrimary: colors.primary.t50,
     success: colors.success.t500,
+    warning: colors.warning.t500,
     error: colors.error.t500,
     accent: colors.base.t50,
   }
