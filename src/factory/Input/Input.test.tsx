@@ -3,9 +3,10 @@ import { render, fireEvent } from '../../test-utils';
 import { Input } from './Input';
 
 describe('Input', () => {
-  it('renders correctly with label', () => {
-    const { getByText } = render(<Input label="Username" />);
+  it('renders correctly with label and forwards accessibilityLabel', () => {
+    const { getByText, getByLabelText } = render(<Input label="Username" />);
     expect(getByText('Username')).toBeTruthy();
+    expect(getByLabelText('Username')).toBeTruthy();
   });
 
   it('handles text change', () => {
@@ -18,8 +19,14 @@ describe('Input', () => {
     expect(onChangeTextMock).toHaveBeenCalledWith('Hello');
   });
 
-  it('renders error message', () => {
-    const { getByText } = render(<Input label="Email" error="Invalid email" />);
+  it('renders error message with alert role', () => {
+    const { getByText, getByRole } = render(<Input label="Email" error="Invalid email" />);
     expect(getByText('Invalid email')).toBeTruthy();
+    expect(getByRole('alert')).toBeTruthy();
+  });
+
+  it('sets disabled accessibility state when editable is false', () => {
+    const { getByLabelText } = render(<Input label="ReadOnly" editable={false} />);
+    expect(getByLabelText('ReadOnly').props.accessibilityState).toMatchObject({ disabled: true });
   });
 });

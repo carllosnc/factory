@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import {
   View,
   TextInput,
@@ -7,11 +7,11 @@ import {
   ViewStyle,
   TextStyle,
 } from 'react-native';
-import Animated, { 
-  useAnimatedStyle, 
-  withTiming, 
+import Animated, {
+  useAnimatedStyle,
+  withTiming,
   interpolateColor,
-  useSharedValue 
+  useSharedValue,
 } from 'react-native-reanimated';
 
 import { createStyles } from './Input.styles';
@@ -34,22 +34,21 @@ export const Input = ({
   inputStyle,
   onFocus,
   onBlur,
+  accessibilityLabel,
+  accessibilityState,
   ...props
 }: InputProps) => {
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
-  const [isFocused, setIsFocused] = useState(false);
-  
+
   const focusValue = useSharedValue(0);
 
   const handleFocus = (e: any) => {
-    setIsFocused(true);
     focusValue.value = withTiming(1, { duration: 200 });
     onFocus?.(e);
   };
 
   const handleBlur = (e: any) => {
-    setIsFocused(false);
     focusValue.value = withTiming(0, { duration: 200 });
     onBlur?.(e);
   };
@@ -69,8 +68,8 @@ export const Input = ({
   return (
     <View style={[styles.container, containerStyle]}>
       {label && <Text style={styles.label}>{label}</Text>}
-      
-      <Animated.View 
+
+      <Animated.View
         style={[
           styles.inputContainer,
           animatedContainerStyle,
@@ -78,18 +77,25 @@ export const Input = ({
         ]}
       >
         {icon && <View style={styles.iconContainer}>{icon}</View>}
-        
+
         <TextInput
           style={[styles.input, inputStyle]}
           placeholderTextColor={colors.muted}
           onFocus={handleFocus}
           onBlur={handleBlur}
+          accessibilityLabel={accessibilityLabel ?? label}
+          accessibilityState={{
+            disabled: props.editable === false,
+            ...accessibilityState,
+          }}
           {...props}
         />
       </Animated.View>
 
       {typeof error === 'string' && error.length > 0 && (
-        <Text style={styles.errorText}>{error}</Text>
+        <Text style={styles.errorText} accessibilityRole="alert">
+          {error}
+        </Text>
       )}
     </View>
   );
