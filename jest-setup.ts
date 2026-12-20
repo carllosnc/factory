@@ -38,6 +38,7 @@ jest.mock('react-native-reanimated', () => {
     useSharedValue: (val: any) => ({ value: val }),
     useAnimatedStyle: (fn: any) => fn(),
     useDerivedValue: (fn: any) => ({ value: fn() }),
+    useReducedMotion: jest.fn(() => false),
     interpolateColor: (val: any, input: any, output: any) => output[0],
     interpolate: (val: any, input: any, output: any) => output[0],
     Extrapolation: {
@@ -55,8 +56,11 @@ jest.mock('react-native-reanimated', () => {
     runOnJS: (fn: any) => fn,
     Easing: {
       linear: (t: any) => t,
+      ease: (t: any) => t,
       out: (f: any) => f,
       in: (f: any) => f,
+      inOut: (f: any) => f,
+      bezier: () => (t: any) => t,
       back: () => (t: any) => t,
     },
     createAnimatedComponent: (cb: any) => cb,
