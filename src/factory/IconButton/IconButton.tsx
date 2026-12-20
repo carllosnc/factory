@@ -135,7 +135,7 @@ export const IconButton = ({
       return (
         <View style={[
           styles.badge,
-          isMultiChar && { right: -6, paddingHorizontal: 5 }
+          isMultiChar && { right: -8, paddingHorizontal: 7 }
         ]}>
           <RNText style={styles.badgeText} numberOfLines={1}>
             {badge > 99 ? '99+' : badge}

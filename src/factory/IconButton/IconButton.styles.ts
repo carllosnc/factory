@@ -48,17 +48,17 @@ export const styles = (colors: ThemeColors) => StyleSheet.create({
   },
   badge: {
     position: 'absolute',
-    top: -5,
-    right: -5,
+    top: -6,
+    right: -6,
     backgroundColor: colors.error,
-    minWidth: 22,
-    height: 22,
-    borderRadius: 11,
+    minWidth: 24,
+    height: 24,
+    borderRadius: 12,
     borderWidth: 2,
     borderColor: colors.background,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 4,
+    paddingHorizontal: 5,
     zIndex: 10,
   },
   dotBadge: {
@@ -75,11 +75,11 @@ export const styles = (colors: ThemeColors) => StyleSheet.create({
   },
   badgeText: {
     color: colors.onError,
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '700',
     textAlign: 'center',
     includeFontPadding: false,
-    transform: [{ translateY: -1 }],
+    transform: [{ translateY: -0.5 }],
   },
 });
 
