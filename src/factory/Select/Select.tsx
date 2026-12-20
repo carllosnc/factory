@@ -187,28 +187,18 @@ export function Select<T = string>(props: SelectProps<T>) {
           <Text variant="h3" style={styles.sheetTitle} truncate>
             {sheetTitle ?? label ?? 'Select'}
           </Text>
-          <View style={styles.sheetActions}>
-            {isMultiple && (
-              <Pressable
-                onPress={handleClose}
-                accessibilityRole="button"
-                accessibilityLabel="Done selecting"
-                style={styles.doneButton}
-                testID={testID ? `${testID}-done` : 'select-done'}
-              >
-                <Text style={styles.doneButtonText}>Done</Text>
-              </Pressable>
-            )}
-            <Pressable
-              onPress={handleClose}
-              accessibilityRole="button"
-              accessibilityLabel="Close selector"
-              style={styles.closeButton}
-              testID={testID ? `${testID}-close` : 'select-close'}
-            >
-              <Feather name="x" size={16} color={colors.foreground} />
-            </Pressable>
-          </View>
+          <Pressable
+            onPress={handleClose}
+            accessibilityRole="button"
+            accessibilityLabel="Close selector"
+            style={({ pressed }) => [
+              styles.closeButton,
+              pressed && { opacity: 0.7 },
+            ]}
+            testID={testID ? `${testID}-close` : 'select-close'}
+          >
+            <Feather name="x" size={16} color={colors.foregroundMuted} />
+          </Pressable>
         </View>
 
         {searchable && (
@@ -238,6 +228,7 @@ export function Select<T = string>(props: SelectProps<T>) {
 
         <ScrollView
           style={styles.optionsList}
+          contentContainerStyle={styles.optionsListContent}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
@@ -260,9 +251,10 @@ export function Select<T = string>(props: SelectProps<T>) {
                     checked: isSelected,
                     disabled: Boolean(option.disabled),
                   }}
-                  style={[
+                  style={({ pressed }) => [
                     styles.optionRow,
                     isSelected && styles.optionRowSelected,
+                    pressed && !option.disabled && { opacity: 0.75 },
                     option.disabled && styles.optionRowDisabled,
                   ]}
                   testID={
@@ -311,6 +303,23 @@ export function Select<T = string>(props: SelectProps<T>) {
             })
           )}
         </ScrollView>
+
+        {isMultiple && (
+          <View style={styles.sheetFooter}>
+            <Pressable
+              onPress={handleClose}
+              accessibilityRole="button"
+              accessibilityLabel="Done selecting"
+              style={({ pressed }) => [
+                styles.doneButton,
+                pressed && { opacity: 0.85 },
+              ]}
+              testID={testID ? `${testID}-done` : 'select-done'}
+            >
+              <Text style={styles.doneButtonText}>Done</Text>
+            </Pressable>
+          </View>
+        )}
       </BottomSheet>
     </View>
   );

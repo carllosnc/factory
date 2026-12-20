@@ -56,28 +56,15 @@ export const createStyles = (colors: ThemeColors) =>
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
+      paddingBottom: spacing.s6,
       marginBottom: spacing.s6,
+      borderBottomWidth: 1,
+      borderBottomColor: colors.border,
       gap: spacing.s5,
     },
     sheetTitle: {
       flex: 1,
       color: colors.foreground,
-    },
-    sheetActions: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: spacing.s5,
-    },
-    doneButton: {
-      paddingHorizontal: spacing.s5,
-      paddingVertical: spacing.s3,
-      borderRadius: rounded.full,
-      backgroundColor: colors.primary,
-    },
-    doneButtonText: {
-      fontSize: typography.xs,
-      fontWeight: '600',
-      color: colors.onPrimary,
     },
     closeButton: {
       width: 32,
@@ -86,6 +73,24 @@ export const createStyles = (colors: ThemeColors) =>
       backgroundColor: colors.surfaceSubtle,
       alignItems: 'center',
       justifyContent: 'center',
+    },
+    sheetFooter: {
+      paddingTop: spacing.s6,
+      marginTop: spacing.s4,
+      borderTopWidth: 1,
+      borderTopColor: colors.border,
+    },
+    doneButton: {
+      height: 44,
+      borderRadius: rounded.lg,
+      backgroundColor: colors.primary,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    doneButtonText: {
+      fontSize: typography.base,
+      fontWeight: '600',
+      color: colors.onPrimary,
     },
     searchContainer: {
       flexDirection: 'row',
@@ -109,16 +114,23 @@ export const createStyles = (colors: ThemeColors) =>
     optionsList: {
       flex: 1,
     },
+    optionsListContent: {
+      gap: spacing.s3,
+      paddingBottom: spacing.s5,
+    },
     optionRow: {
       flexDirection: 'row',
       alignItems: 'center',
       paddingVertical: spacing.s6,
-      paddingHorizontal: spacing.s5,
-      borderRadius: rounded.md,
+      paddingHorizontal: spacing.s6,
+      borderRadius: rounded.lg,
+      borderWidth: 1,
+      borderColor: 'transparent',
       gap: spacing.s5,
     },
     optionRowSelected: {
-      backgroundColor: colors.surfaceSubtle,
+      backgroundColor: colors.primarySubtle,
+      borderColor: 'rgba(37, 99, 235, 0.16)',
     },
     optionRowDisabled: {
       opacity: 0.45,
@@ -137,7 +149,7 @@ export const createStyles = (colors: ThemeColors) =>
       color: colors.foreground,
     },
     optionLabelSelected: {
-      color: colors.primary,
+      color: colors.foreground,
       fontWeight: '600',
     },
     optionSubtitle: {
