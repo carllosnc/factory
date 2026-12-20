@@ -54,6 +54,10 @@ export const createStyles = (colors: ThemeColors) => StyleSheet.create({
     overflow: 'hidden',
   },
   expandContent: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
     paddingHorizontal: spacing.s7,
     paddingBottom: spacing.s7,
   },

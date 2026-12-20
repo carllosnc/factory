@@ -10,10 +10,9 @@ import Animated, {
   useSharedValue,
   useAnimatedStyle,
   withSpring,
-  withTiming,
   interpolate,
   Extrapolate,
-  Easing,
+  useReducedMotion,
 } from 'react-native-reanimated';
 import { Feather } from '@expo/vector-icons';
 
@@ -63,6 +62,7 @@ export const Accordion = ({
   iconWrapper = false,
 }: AccordionProps) => {
   const { colors } = useTheme();
+  const reducedMotion = useReducedMotion();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const [expanded, setExpanded] = useState(initiallyExpanded);
   const sharedContentHeight = useSharedValue(0);
@@ -75,12 +75,16 @@ export const Accordion = ({
     const newValue = !expanded;
     setExpanded(newValue);
 
-    progress.value = withSpring(newValue ? 1 : 0, {
-      damping: 30,
-      stiffness: 300,
-      mass: 0.6,
-      overshootClamping: true,
-    });
+    if (reducedMotion) {
+      progress.value = newValue ? 1 : 0;
+    } else {
+      progress.value = withSpring(newValue ? 1 : 0, {
+        damping: 30,
+        stiffness: 300,
+        mass: 0.6,
+        overshootClamping: true,
+      });
+    }
 
     onToggle?.(newValue);
   };
@@ -89,23 +93,13 @@ export const Accordion = ({
     const height = progress.value * sharedContentHeight.value;
 
     return {
-      height: height,
+      height,
       opacity: interpolate(
         progress.value,
         [0, 0.3, 1],
         [0, 1, 1],
         Extrapolate.CLAMP
       ),
-      transform: [
-        {
-          translateY: interpolate(
-            progress.value,
-            [0, 1],
-            [-10, 0],
-            Extrapolate.CLAMP
-          ),
-        },
-      ],
     };
   });
 
@@ -156,7 +150,10 @@ export const Accordion = ({
       <Animated.View style={[styles.expandContainer, bodyStyle]}>
         <View
           onLayout={(e) => {
-            sharedContentHeight.value = e.nativeEvent.layout.height;
+            const nextHeight = e.nativeEvent.layout.height;
+            if (nextHeight > 0 && sharedContentHeight.value !== nextHeight) {
+              sharedContentHeight.value = nextHeight;
+            }
           }}
           style={styles.expandContent}
         >
