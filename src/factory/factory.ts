@@ -137,7 +137,7 @@ export const uiColors = {
   dark: {
     background: colors.base.t800,
     surface: '#283548',
-    surfaceSubtle: '#243042',
+    surfaceSubtle: '#162032',
     surfaceElevated: colors.base.t700,
     surfaceLight: colors.base.t700,
     surfaceVariant: colors.base.t700,
