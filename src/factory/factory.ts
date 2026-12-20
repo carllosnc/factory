@@ -134,19 +134,19 @@ export const spacing = {
 export const buttonSizes = {
   sm: {
     height: 32,
-    paddingHorizontal: spacing.s4,
+    paddingHorizontal: spacing.s7,
     fontSize: 13,
     iconSize: 16,
   },
   md: {
     height: 42,
-    paddingHorizontal: spacing.s6,
+    paddingHorizontal: spacing.s8,
     fontSize: 16,
     iconSize: 20,
   },
   lg: {
     height: 48,
-    paddingHorizontal: spacing.s8,
+    paddingHorizontal: spacing.s9,
     fontSize: 18,
     iconSize: 24,
   },
