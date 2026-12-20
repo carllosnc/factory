@@ -33,8 +33,10 @@ export const styles = (colors: ThemeColors) => StyleSheet.create({
     padding: spacing.s5,
   },
   title: {
-    fontSize: 17,
-    fontWeight: '500',
+    fontSize: 18,
+    lineHeight: 24,
+    fontWeight: '600',
+    letterSpacing: -0.2,
     color: colors.foreground,
     flex: 1,
   },

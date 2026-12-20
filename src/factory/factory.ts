@@ -165,19 +165,19 @@ export const rounded = {
 } as const;
 
 export const typography = {
-  xs: 12,
-  sm: 14,
-  base: 16,
-  lg: 18,
+  xs: 11,
+  sm: 13,
+  base: 15,
+  lg: 17,
   xl: 20,
   xl2: 24,
-  xl3: 30,
-  xl4: 36,
-  xl5: 48,
-  xl6: 60,
-  xl7: 72,
-  xl8: 96,
-  xl9: 128,
+  xl3: 28,
+  xl4: 32,
+  xl5: 40,
+  xl6: 48,
+  xl7: 56,
+  xl8: 64,
+  xl9: 72,
 } as const;
 
 type ColorScale = keyof typeof colors.primary;

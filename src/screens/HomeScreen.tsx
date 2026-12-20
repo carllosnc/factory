@@ -56,7 +56,7 @@ export const HomeScreen = () => {
         />
       }
     >
-      <Text style={{ fontSize: typography.lg, fontWeight: '700', marginBottom: spacing.s7, color: colors.foreground }}>Components</Text>
+      <Text variant="h2" style={{ marginBottom: spacing.s5 }}>Components</Text>
       <ListTileGroup>
         <ListTile
           title="Buttons Gallery"

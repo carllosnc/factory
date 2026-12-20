@@ -5,7 +5,7 @@ export const createStyles = (colors: ThemeColors) => StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: spacing.s7,
+    paddingVertical: spacing.s6,
     paddingHorizontal: spacing.s7,
     backgroundColor: colors.surface,
   },
@@ -19,12 +19,14 @@ export const createStyles = (colors: ThemeColors) => StyleSheet.create({
     justifyContent: 'center',
   },
   title: {
-    fontSize: 16,
+    fontSize: 15,
+    lineHeight: 20,
     fontWeight: '500',
     color: colors.foreground,
   },
   subtitle: {
-    fontSize: 14,
+    fontSize: 13,
+    lineHeight: 18,
     color: colors.muted,
     marginTop: spacing.s2,
   },
@@ -34,8 +36,8 @@ export const createStyles = (colors: ThemeColors) => StyleSheet.create({
     alignItems: 'center',
   },
   iconWrapper: {
-    width: 40,
-    height: 40,
+    width: 36,
+    height: 36,
     borderRadius: 10,
     backgroundColor: colors.surfaceVariant,
   },

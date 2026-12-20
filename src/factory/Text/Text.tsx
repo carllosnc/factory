@@ -30,12 +30,12 @@ const getFontWeight = (weight: TextWeight): TextStyle['fontWeight'] => {
 };
 
 const variantStyles: Record<TextVariant, TextStyle> = {
-  h1: { fontSize: typography.xl2, fontWeight: '700' },
-  h2: { fontSize: typography.xl, fontWeight: '600' },
-  h3: { fontSize: typography.lg, fontWeight: '600' },
-  body: { fontSize: typography.base, fontWeight: '400' },
-  caption: { fontSize: typography.sm, fontWeight: '400' },
-  label: { fontSize: typography.xs, fontWeight: '500' },
+  h1: { fontSize: typography.xl2, lineHeight: 30, fontWeight: '700', letterSpacing: -0.4 },
+  h2: { fontSize: 16, lineHeight: 22, fontWeight: '600', letterSpacing: -0.2 },
+  h3: { fontSize: typography.base, lineHeight: 20, fontWeight: '600', letterSpacing: -0.1 },
+  body: { fontSize: typography.base, lineHeight: 22, fontWeight: '400' },
+  caption: { fontSize: typography.sm, lineHeight: 18, fontWeight: '400' },
+  label: { fontSize: typography.xs, lineHeight: 16, fontWeight: '500', letterSpacing: 0.2 },
 };
 
 export const Text = ({
@@ -57,6 +57,8 @@ export const Text = ({
   const finalStyle: TextStyle = {
     color: muted ? colors.muted : (color || colors.foreground),
     fontSize: size ? typography[size] : baseVariantStyle.fontSize,
+    lineHeight: size ? Math.round(typography[size] * 1.35) : baseVariantStyle.lineHeight,
+    letterSpacing: size ? undefined : baseVariantStyle.letterSpacing,
     fontWeight: weight ? getFontWeight(weight) : baseVariantStyle.fontWeight,
   };
 
