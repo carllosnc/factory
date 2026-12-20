@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import { typography } from '../factory';
 
 export const styles = StyleSheet.create({
   toastContainer: {
@@ -24,15 +25,13 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   title: {
-    color: '#FFFFFF',
-    fontSize: 16,
+    fontSize: typography.base,
     fontWeight: '700',
     marginBottom: 2,
   },
   message: {
-    color: 'rgba(255,255,255,0.8)',
     opacity: 0.85,
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: typography.sm,
+    lineHeight: 18,
   },
 });

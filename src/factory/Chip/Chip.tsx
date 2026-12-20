@@ -129,7 +129,11 @@ export const Chip = ({
       <Text
         style={[
           styles.label,
-          { fontSize: sizeConfig.fontSize },
+          {
+            fontSize: sizeConfig.fontSize,
+            lineHeight: Math.round(sizeConfig.fontSize * 1.25),
+            textAlignVertical: 'center',
+          },
           selected && styles.selectedLabel,
         ]}
         truncate

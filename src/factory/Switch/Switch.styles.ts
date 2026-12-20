@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
-import { spacing, ThemeColors } from '../factory';
+import { spacing, ThemeColors, typography } from '../factory';
 
-export const createStyles = (colors: ThemeColors) => {
+export const createStyles = (colors: ThemeColors, isDark: boolean = false) => {
   return StyleSheet.create({
     container: {
       flexDirection: 'row',
@@ -16,12 +16,12 @@ export const createStyles = (colors: ThemeColors) => {
       marginRight: spacing.s6,
     },
     title: {
-      fontSize: 16,
+      fontSize: typography.base,
       fontWeight: '500',
       color: colors.foreground,
     },
     subtitle: {
-      fontSize: 14,
+      fontSize: typography.sm,
       color: colors.foregroundMuted,
       marginTop: spacing.s2,
     },
@@ -39,9 +39,9 @@ export const createStyles = (colors: ThemeColors) => {
       backgroundColor: colors.onPrimary,
       shadowColor: '#000',
       shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.1,
+      shadowOpacity: isDark ? 0 : 0.1,
       shadowRadius: 2,
-      elevation: 2,
+      elevation: isDark ? 0 : 2,
     },
     divider: {
       borderBottomWidth: 1.2,

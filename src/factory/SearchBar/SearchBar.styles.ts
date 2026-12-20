@@ -18,7 +18,7 @@ export const createStyles = (colors: ThemeColors) =>
       flex: 1,
       flexDirection: 'row',
       alignItems: 'center',
-      height: 44,
+      height: 48,
       backgroundColor: colors.surface,
       borderWidth: 1,
       borderColor: colors.borderStrong,

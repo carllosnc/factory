@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { spacing, ThemeColors } from '../factory';
+import { spacing, ThemeColors, typography } from '../factory';
 
 export const iconButtonSizes = {
   sm: {
@@ -41,7 +41,8 @@ export const styles = (colors: ThemeColors) => StyleSheet.create({
   },
   label: {
     marginTop: spacing.s4,
-    fontSize: 12,
+    fontSize: typography.xs,
+    lineHeight: 14,
     color: colors.foreground,
     fontWeight: '500',
   },
@@ -75,7 +76,10 @@ export const styles = (colors: ThemeColors) => StyleSheet.create({
   badgeText: {
     color: colors.onError,
     fontSize: 10,
+    lineHeight: 12,
     fontWeight: 'bold',
+    includeFontPadding: false,
+    textAlignVertical: 'center',
   },
 });
 

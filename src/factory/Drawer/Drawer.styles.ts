@@ -5,7 +5,7 @@ const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 export const DRAWER_WIDTH = SCREEN_WIDTH * 0.82;
 
-export const createStyles = (colors: ThemeColors) => StyleSheet.create({
+export const createStyles = (colors: ThemeColors, isDark: boolean = false) => StyleSheet.create({
   overlay: {
     ...StyleSheet.absoluteFill,
     backgroundColor: 'rgba(0, 0, 0, 0.6)',
@@ -23,15 +23,19 @@ export const createStyles = (colors: ThemeColors) => StyleSheet.create({
       width: 4,
       height: 0,
     },
-    shadowOpacity: 0.15,
+    shadowOpacity: isDark ? 0 : 0.15,
     shadowRadius: 12,
-    elevation: 24,
+    elevation: isDark ? 0 : 24,
   },
   drawerLeft: {
     left: 0,
+    borderRightWidth: 1,
+    borderRightColor: colors.border,
   },
   drawerRight: {
     right: 0,
+    borderLeftWidth: 1,
+    borderLeftColor: colors.border,
   },
   content: {
     flex: 1,

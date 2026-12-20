@@ -41,8 +41,8 @@ export const Switch = ({
   divider = false,
   disabled = false,
 }: SwitchProps) => {
-  const { colors } = useTheme();
-  const styles = useMemo(() => createStyles(colors), [colors]);
+  const { colors, isDark } = useTheme();
+  const styles = useMemo(() => createStyles(colors, isDark), [colors, isDark]);
   const reducedMotion = useReducedMotion();
 
   const handlePress = () => {

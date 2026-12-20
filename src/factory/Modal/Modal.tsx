@@ -30,8 +30,8 @@ export const Modal = ({
   description,
   footer,
 }: ModalProps) => {
-  const { colors } = useTheme();
-  const styles = useMemo(() => createStyles(colors), [colors]);
+  const { colors, isDark } = useTheme();
+  const styles = useMemo(() => createStyles(colors, isDark), [colors, isDark]);
 
   const {
     visible,

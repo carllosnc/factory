@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { spacing, ThemeColors } from '../factory';
+import { spacing, ThemeColors, typography } from '../factory';
 
 export const createStyles = (colors: ThemeColors) => {
   return StyleSheet.create({
@@ -16,12 +16,12 @@ export const createStyles = (colors: ThemeColors) => {
       marginRight: spacing.s6,
     },
     title: {
-      fontSize: 16,
+      fontSize: typography.base,
       fontWeight: '500',
       color: colors.foreground,
     },
     subtitle: {
-      fontSize: 14,
+      fontSize: typography.sm,
       color: colors.foregroundMuted,
       marginTop: spacing.s2,
     },

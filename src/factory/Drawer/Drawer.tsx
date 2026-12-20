@@ -33,9 +33,9 @@ export const Drawer = ({
   side = 'left',
   statusBarStyle = 'dark',
 }: DrawerProps) => {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const insets = useSafeAreaInsets();
-  const styles = useMemo(() => createStyles(colors), [colors]);
+  const styles = useMemo(() => createStyles(colors, isDark), [colors, isDark]);
 
   const {
     visible,

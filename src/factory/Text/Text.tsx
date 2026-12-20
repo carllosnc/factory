@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text as RNText, TextProps as RNTextProps, TextStyle, StyleProp, ColorValue } from 'react-native';
+import { Text as RNText, TextProps as RNTextProps, TextStyle, StyleProp, ColorValue, StyleSheet } from 'react-native';
 import { useTheme } from '../ThemeContext';
 import { typography, TypographyScale } from '../factory';
 
@@ -53,11 +53,27 @@ export const Text = ({
   const numberOfLines = typeof truncate === 'number' ? truncate : truncate ? 1 : undefined;
 
   const baseVariantStyle = variantStyles[variant];
+  const flattenedStyle = style ? StyleSheet.flatten(style) : undefined;
+  const overrideFontSize = flattenedStyle?.fontSize;
+  const overrideLineHeight = flattenedStyle?.lineHeight;
+
+  const resolvedFontSize = size
+    ? typography[size]
+    : (overrideFontSize ?? baseVariantStyle.fontSize);
+
+  const resolvedLineHeight =
+    overrideLineHeight !== undefined
+      ? overrideLineHeight
+      : size
+        ? Math.round(typography[size] * 1.35)
+        : overrideFontSize !== undefined
+          ? Math.round(overrideFontSize * 1.35)
+          : baseVariantStyle.lineHeight;
 
   const finalStyle: TextStyle = {
     color: muted ? colors.foregroundMuted : (color || colors.foreground),
-    fontSize: size ? typography[size] : baseVariantStyle.fontSize,
-    lineHeight: size ? Math.round(typography[size] * 1.35) : baseVariantStyle.lineHeight,
+    fontSize: resolvedFontSize,
+    lineHeight: resolvedLineHeight,
     letterSpacing: size ? undefined : baseVariantStyle.letterSpacing,
     fontWeight: weight ? getFontWeight(weight) : baseVariantStyle.fontWeight,
   };

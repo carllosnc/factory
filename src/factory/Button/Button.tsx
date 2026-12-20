@@ -174,7 +174,20 @@ export const Button = ({
                 : leftIcon}
             </View>
           )}
-          <Text weight="medium" style={[styles.text, { fontSize: sizeConfig.fontSize, color: textColor }]}>{title}</Text>
+          <Text
+            weight="medium"
+            style={[
+              styles.text,
+              {
+                fontSize: sizeConfig.fontSize,
+                lineHeight: Math.round(sizeConfig.fontSize * 1.25),
+                textAlignVertical: 'center',
+                color: textColor,
+              },
+            ]}
+          >
+            {title}
+          </Text>
           {rightIcon && (
             <View style={styles.rightIconContainer}>
               {React.isValidElement(rightIcon)

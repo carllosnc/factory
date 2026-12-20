@@ -43,6 +43,8 @@ export const createStyles = (colors: ThemeColors) =>
     label: {
       color: colors.foreground,
       fontWeight: '500',
+      includeFontPadding: false,
+      textAlignVertical: 'center',
     },
     selectedLabel: {
       color: colors.onPrimary,

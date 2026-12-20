@@ -130,7 +130,7 @@ export const createStyles = (colors: ThemeColors) =>
     },
     optionRowSelected: {
       backgroundColor: colors.primarySubtle,
-      borderColor: 'rgba(37, 99, 235, 0.16)',
+      borderColor: colors.primary,
     },
     optionRowDisabled: {
       opacity: 0.45,

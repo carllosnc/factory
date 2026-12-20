@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
-import { ThemeColors, spacing, rounded } from '../factory';
+import { ThemeColors, spacing, rounded, typography } from '../factory';
 
-export const createStyles = (colors: ThemeColors) =>
+export const createStyles = (colors: ThemeColors, isDark: boolean = false) =>
   StyleSheet.create({
     overlay: {
       ...StyleSheet.absoluteFill,
@@ -26,9 +26,9 @@ export const createStyles = (colors: ThemeColors) =>
         width: 0,
         height: 10,
       },
-      shadowOpacity: 0.1,
+      shadowOpacity: isDark ? 0 : 0.1,
       shadowRadius: 20,
-      elevation: 5,
+      elevation: isDark ? 0 : 5,
     },
     header: {
       paddingHorizontal: spacing.s7,
@@ -39,7 +39,7 @@ export const createStyles = (colors: ThemeColors) =>
       justifyContent: 'space-between',
     },
     title: {
-      fontSize: 18,
+      fontSize: typography.lg,
       fontWeight: '700',
       color: colors.foreground,
     },
@@ -51,7 +51,7 @@ export const createStyles = (colors: ThemeColors) =>
       paddingBottom: spacing.s7,
     },
     description: {
-      fontSize: 16,
+      fontSize: typography.base,
       color: colors.foregroundMuted,
       marginBottom: spacing.s4,
     },

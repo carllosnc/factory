@@ -83,6 +83,8 @@ export const createStyles = (colors: ThemeColors, isDark: boolean) =>
     label: {
       fontWeight: '500',
       color: colors.foregroundMuted,
+      includeFontPadding: false,
+      textAlignVertical: 'center',
     },
     activeLabel: {
       fontWeight: '600',

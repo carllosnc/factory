@@ -1,5 +1,5 @@
 import { StyleSheet, Platform, StatusBar } from 'react-native';
-import { spacing, ThemeColors } from '../factory';
+import { spacing, ThemeColors, typography } from '../factory';
 
 const STATUS_BAR_HEIGHT = Platform.OS === 'ios' ? 50 : StatusBar.currentHeight || 0;
 
@@ -33,7 +33,7 @@ export const styles = (colors: ThemeColors) => StyleSheet.create({
     padding: spacing.s5,
   },
   title: {
-    fontSize: 18,
+    fontSize: typography.lg,
     lineHeight: 24,
     fontWeight: '600',
     letterSpacing: -0.2,
@@ -70,7 +70,7 @@ export const styles = (colors: ThemeColors) => StyleSheet.create({
   },
   tabText: {
     color: colors.foreground,
-    fontSize: 13,
+    fontSize: typography.sm,
     fontWeight: '600',
   },
   activeTabText: {

@@ -19,4 +19,12 @@ describe('Text', () => {
     const textElement = getByText('Truncated Text');
     expect(textElement.props.numberOfLines).toBe(2);
   });
+
+  it('scales lineHeight when style overrides fontSize without lineHeight', () => {
+    const { StyleSheet } = require('react-native');
+    const { getByText } = render(<Text style={{ fontSize: 12 }}>Small Pill</Text>);
+    const flatStyle = StyleSheet.flatten(getByText('Small Pill').props.style);
+    expect(flatStyle.fontSize).toBe(12);
+    expect(flatStyle.lineHeight).toBe(16);
+  });
 });

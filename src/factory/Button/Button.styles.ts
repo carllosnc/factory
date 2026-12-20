@@ -19,6 +19,8 @@ export const styles = (colors: ThemeColors) => StyleSheet.create({
     color: 'white',
     fontWeight: '500',
     letterSpacing: 0.2,
+    includeFontPadding: false,
+    textAlignVertical: 'center',
   },
   leftIconContainer: {
     marginRight: spacing.s4,

@@ -799,6 +799,7 @@
         "src/factory/Toast/Toast.test.tsx"
       ],
       "baseDependencies": [
+        "factory.ts",
         "ThemeContext.tsx"
       ],
       "registryDependencies": [],

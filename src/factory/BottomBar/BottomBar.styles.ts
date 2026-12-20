@@ -1,5 +1,5 @@
 import { StyleSheet, Platform } from 'react-native';
-import { ThemeColors, spacing, rounded } from '../factory';
+import { ThemeColors, spacing, rounded, typography } from '../factory';
 
 export const createStyles = (colors: ThemeColors, bottomInset: number = 0) =>
   StyleSheet.create({
@@ -37,7 +37,7 @@ export const createStyles = (colors: ThemeColors, bottomInset: number = 0) =>
       justifyContent: 'center',
     },
     label: {
-      fontSize: 12,
+      fontSize: typography.xs,
       fontWeight: '600',
       color: colors.foregroundMuted,
       marginTop: 2,

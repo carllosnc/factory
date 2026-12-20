@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { ThemeColors, spacing, rounded } from '../factory';
+import { ThemeColors, spacing, rounded, typography } from '../factory';
 
 export const createStyles = (colors: ThemeColors, isDark: boolean) =>
   StyleSheet.create({
@@ -35,9 +35,12 @@ export const createStyles = (colors: ThemeColors, isDark: boolean) =>
       zIndex: 1,
     },
     tabText: {
-      fontSize: 13,
+      fontSize: typography.sm,
+      lineHeight: 18,
       fontWeight: '500',
       color: colors.foregroundMuted,
+      includeFontPadding: false,
+      textAlignVertical: 'center',
     },
     activeTabText: {
       fontWeight: '600',

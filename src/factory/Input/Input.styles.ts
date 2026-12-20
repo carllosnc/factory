@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { spacing, ThemeColors } from '../factory';
+import { rounded, spacing, ThemeColors, typography } from '../factory';
 
 export const createStyles = (colors: ThemeColors) => StyleSheet.create({
   container: {
@@ -7,7 +7,7 @@ export const createStyles = (colors: ThemeColors) => StyleSheet.create({
     gap: spacing.s3,
   },
   label: {
-    fontSize: 12,
+    fontSize: typography.xs,
     fontWeight: '500',
     color: colors.foregroundMuted,
     marginLeft: 2,
@@ -17,7 +17,7 @@ export const createStyles = (colors: ThemeColors) => StyleSheet.create({
     alignItems: 'center',
     height: 48,
     backgroundColor: colors.surface,
-    borderRadius: 8,
+    borderRadius: rounded.md,
     borderWidth: 1.5,
     borderColor: colors.borderStrong,
     paddingHorizontal: spacing.s7,
@@ -35,11 +35,11 @@ export const createStyles = (colors: ThemeColors) => StyleSheet.create({
     flex: 1,
     height: '100%',
     color: colors.foreground,
-    fontSize: 14,
+    fontSize: typography.sm,
     padding: 0, // Remove default padding on Android
   },
   errorText: {
-    fontSize: 12,
+    fontSize: typography.xs,
     color: colors.error,
     marginTop: 2,
     marginLeft: 2,
