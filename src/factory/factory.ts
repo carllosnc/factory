@@ -70,43 +70,103 @@ export const colors = {
   },
 } as const;
 
+export interface ThemeColors {
+  background: string;
+  surface: string;
+  surfaceSubtle: string;
+  surfaceElevated: string;
+  /** @deprecated Backwards-compatible alias; prefer `surfaceElevated` or `surface`. */
+  surfaceLight: string;
+  /** @deprecated Backwards-compatible alias; prefer `surfaceSubtle`. */
+  surfaceVariant: string;
+  surfaceIntense: string;
+  foreground: string;
+  foregroundMuted: string;
+  foregroundSubtle: string;
+  foregroundInverted: string;
+  /** @deprecated Backwards-compatible alias; prefer `foregroundMuted`. */
+  muted: string;
+  border: string;
+  borderStrong: string;
+  primary: string;
+  onPrimary: string;
+  primarySubtle: string;
+  success: string;
+  onSuccess: string;
+  successSubtle: string;
+  warning: string;
+  onWarning: string;
+  warningSubtle: string;
+  error: string;
+  onError: string;
+  errorSubtle: string;
+  accent: string;
+}
+
 export const uiColors = {
   theme: {
-    background: colors.base.t200,
-    foreground: colors.base.t800,
+    background: colors.base.t100,
+    surface: '#ffffff',
+    surfaceSubtle: colors.base.t200,
+    surfaceElevated: '#ffffff',
+    surfaceLight: '#ffffff',
+    surfaceVariant: colors.base.t200,
+    surfaceIntense: colors.base.t300,
+    foreground: colors.base.t900,
+    foregroundMuted: colors.base.t500,
+    foregroundSubtle: colors.base.t400,
     foregroundInverted: colors.base.t50,
-    surfaceLight: colors.base.t50,
-    surface: colors.base.t100,
-    surfaceVariant: colors.base.t300,
-    surfaceIntense: colors.base.t400,
-    border: colors.base.t300,
     muted: colors.base.t500,
+    border: colors.base.t200,
+    borderStrong: colors.base.t300,
     primary: colors.primary.t600,
-    onPrimary: colors.primary.t50,
+    onPrimary: '#ffffff',
+    primarySubtle: colors.primary.t50,
     success: colors.success.t600,
+    onSuccess: '#ffffff',
+    successSubtle: colors.success.t50,
     warning: colors.warning.t600,
+    onWarning: '#ffffff',
+    warningSubtle: colors.warning.t50,
     error: colors.error.t600,
+    onError: '#ffffff',
+    errorSubtle: colors.error.t50,
     accent: colors.base.t900,
   },
 
   dark: {
-    background: colors.base.t900,
-    foreground: colors.base.t50,
-    foregroundInverted: colors.base.t50,
-    surfaceLight: colors.base.t900,
+    background: colors.base.t950,
     surface: colors.base.t800,
+    surfaceSubtle: colors.base.t900,
+    surfaceElevated: colors.base.t700,
+    surfaceLight: colors.base.t700,
     surfaceVariant: colors.base.t700,
-    surfaceIntense: colors.base.t500,
-    border: colors.base.t700,
+    surfaceIntense: colors.base.t600,
+    foreground: colors.base.t50,
+    foregroundMuted: colors.base.t400,
+    foregroundSubtle: colors.base.t500,
+    foregroundInverted: colors.base.t900,
     muted: colors.base.t400,
+    border: colors.base.t700,
+    borderStrong: colors.base.t600,
     primary: colors.primary.t500,
-    onPrimary: colors.primary.t50,
+    onPrimary: '#ffffff',
+    primarySubtle: 'rgba(59, 130, 246, 0.15)',
     success: colors.success.t500,
+    onSuccess: '#ffffff',
+    successSubtle: 'rgba(16, 185, 129, 0.15)',
     warning: colors.warning.t500,
+    onWarning: '#0f172a',
+    warningSubtle: 'rgba(245, 158, 11, 0.15)',
     error: colors.error.t500,
+    onError: '#ffffff',
+    errorSubtle: 'rgba(244, 63, 94, 0.15)',
     accent: colors.base.t50,
-  }
-} as const;
+  },
+} as const satisfies {
+  theme: ThemeColors;
+  dark: ThemeColors;
+};
 
 export const spacing = {
   s1: 0,
@@ -188,7 +248,6 @@ type TypographyScale = keyof typeof typography;
 type ColorToken = typeof colors;
 type UiColorToken = typeof uiColors;
 type ThemeVariant = keyof typeof colors;
-type ThemeColors = typeof uiColors.theme | typeof uiColors.dark;
 
 export type {
   ColorScale,
@@ -199,5 +258,4 @@ export type {
   ColorToken,
   UiColorToken,
   ThemeVariant,
-  ThemeColors,
 };

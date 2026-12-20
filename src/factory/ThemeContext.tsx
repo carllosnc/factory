@@ -1,10 +1,21 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { useColorScheme } from 'react-native';
-import { uiColors } from './factory';
+import { ThemeColors, uiColors } from './factory';
 
-type Theme = 'light' | 'dark';
+export type Theme = 'light' | 'dark';
 
-type ThemeColors = typeof uiColors.theme | typeof uiColors.dark;
+export interface ThemeOverrides {
+  light?: Partial<ThemeColors>;
+  dark?: Partial<ThemeColors>;
+}
+
+export interface ThemeProviderProps {
+  children: React.ReactNode;
+  theme?: Theme;
+  overrides?: ThemeOverrides;
+}
+
+export type { ThemeColors };
 
 interface ThemeContextType {
   theme: Theme;
@@ -16,25 +27,48 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const ThemeProvider: React.FC<ThemeProviderProps> = ({
+  children,
+  theme: themeProp,
+  overrides,
+}) => {
   const systemColorScheme = useColorScheme();
-  const [theme, setTheme] = useState<Theme>((systemColorScheme as Theme) || 'light');
+  const [theme, setTheme] = useState<Theme>(
+    themeProp ?? ((systemColorScheme as Theme) || 'light')
+  );
 
   useEffect(() => {
-    if (systemColorScheme) {
+    if (themeProp !== undefined) {
+      setTheme(themeProp);
+    }
+  }, [themeProp]);
+
+  useEffect(() => {
+    if (themeProp === undefined && systemColorScheme) {
       setTheme(systemColorScheme as Theme);
     }
-  }, [systemColorScheme]);
+  }, [systemColorScheme, themeProp]);
 
-  const toggleTheme = () => {
+  const toggleTheme = useCallback(() => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
-  };
+  }, []);
 
   const isDark = theme === 'dark';
-  const colors = isDark ? uiColors.dark : uiColors.theme;
+
+  const colors = useMemo<ThemeColors>(() => {
+    const base = isDark ? uiColors.dark : uiColors.theme;
+    const modeOverrides = isDark ? overrides?.dark : overrides?.light;
+    if (!modeOverrides) return base;
+    return { ...base, ...modeOverrides };
+  }, [isDark, overrides?.light, overrides?.dark]);
+
+  const value = useMemo<ThemeContextType>(
+    () => ({ theme, isDark, colors, setTheme, toggleTheme }),
+    [theme, isDark, colors, toggleTheme]
+  );
 
   return (
-    <ThemeContext.Provider value={{ theme, isDark, colors, setTheme, toggleTheme }}>
+    <ThemeContext.Provider value={value}>
       {children}
     </ThemeContext.Provider>
   );
