@@ -17,10 +17,7 @@ export const SEGMENTED_SIZES = {
 export type SegmentedControlSize = keyof typeof SEGMENTED_SIZES;
 
 export const SEGMENTED_TRACK_PADDING = spacing.s3; // 4px
-export const SEGMENTED_SPRING_CONFIG = {
-  damping: 22,
-  stiffness: 280,
-};
+export const SEGMENTED_ANIMATION_DURATION = 150;
 
 export const createStyles = (colors: ThemeColors, isDark: boolean) =>
   StyleSheet.create({
@@ -34,7 +31,7 @@ export const createStyles = (colors: ThemeColors, isDark: boolean) =>
       position: 'relative',
       width: '100%',
       padding: SEGMENTED_TRACK_PADDING,
-      borderRadius: rounded.lg, // 12px outer = 8px thumb + 4px padding
+      borderRadius: rounded.lg, // 12px outer = 7px thumb + 4px padding + 1px border
       backgroundColor: isDark ? colors.surfaceLight : colors.surface,
       borderWidth: 1,
       borderColor: colors.border,
@@ -43,15 +40,12 @@ export const createStyles = (colors: ThemeColors, isDark: boolean) =>
       borderWidth: 1.5,
       borderColor: colors.error,
     },
-    trackDisabled: {
-      opacity: 0.45,
-    },
     thumb: {
       position: 'absolute',
       top: SEGMENTED_TRACK_PADDING,
       bottom: SEGMENTED_TRACK_PADDING,
       left: SEGMENTED_TRACK_PADDING,
-      borderRadius: rounded.md, // 8px concentric inner radius
+      borderRadius: 7, // Concentric: 12px outer - 4px padding - 1px border
       backgroundColor: isDark ? colors.surface : colors.surfaceLight,
       borderWidth: isDark ? 1 : 0,
       borderColor: isDark ? colors.border : 'transparent',
@@ -60,6 +54,11 @@ export const createStyles = (colors: ThemeColors, isDark: boolean) =>
       shadowOpacity: isDark ? 0 : 0.08,
       shadowRadius: 3,
       elevation: isDark ? 0 : 1,
+    },
+    thumbDisabled: {
+      backgroundColor: isDark ? colors.surfaceVariant : colors.surfaceLight,
+      shadowOpacity: 0,
+      elevation: 0,
     },
     segment: {
       flex: 1,
@@ -71,8 +70,14 @@ export const createStyles = (colors: ThemeColors, isDark: boolean) =>
       paddingHorizontal: spacing.s4,
       zIndex: 1,
     },
-    segmentDisabled: {
-      opacity: 0.45,
+    segmentInner: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: spacing.s3,
+    },
+    segmentContentDisabled: {
+      opacity: 0.5,
     },
     label: {
       fontWeight: '500',

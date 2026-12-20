@@ -13,6 +13,7 @@ import Animated, {
   interpolateColor,
   interpolate,
   Easing,
+  useReducedMotion,
 } from 'react-native-reanimated';
 
 import { rounded, RoundedScale, spacing } from '../factory';
@@ -59,16 +60,18 @@ export const Skeleton = ({
   testID,
 }: SkeletonProps) => {
   const { colors, isDark } = useTheme();
+  const reducedMotion = useReducedMotion();
   const styles = useMemo(() => createStyles(colors, isDark), [colors, isDark]);
   const palette = useMemo(
     () => getSkeletonPalette(colors, isDark),
     [colors, isDark]
   );
 
+  const shouldAnimate = animated && !reducedMotion;
   const progress = useSharedValue(0);
 
   useEffect(() => {
-    if (animated) {
+    if (shouldAnimate) {
       progress.value = withRepeat(
         withTiming(1, {
           duration: SKELETON_SHIMMER_DURATION,
@@ -80,13 +83,13 @@ export const Skeleton = ({
     } else {
       progress.value = 0;
     }
-  }, [animated]);
+  }, [shouldAnimate]);
 
   const animatedStyle = useAnimatedStyle(() => {
-    if (!animated) {
+    if (!shouldAnimate) {
       return {
         backgroundColor: palette.base,
-        opacity: 1,
+        opacity: reducedMotion ? 0.7 : 1,
       };
     }
 

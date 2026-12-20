@@ -1,10 +1,12 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { View, Pressable, LayoutChangeEvent } from 'react-native';
 import Animated, {
   useAnimatedStyle,
-  withSpring,
+  useSharedValue,
+  withTiming,
   interpolateColor,
-  useDerivedValue,
+  Easing,
+  useReducedMotion,
 } from 'react-native-reanimated';
 import { Feather } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
@@ -15,6 +17,8 @@ import { useTheme } from '../ThemeContext';
 import { spacing } from '../factory';
 
 const AnimatedFeather = Animated.createAnimatedComponent(Feather);
+const BOTTOM_BAR_DURATION = 150;
+const BOTTOM_BAR_EASING = Easing.bezier(0.2, 0, 0, 1);
 
 export interface TabItem {
   id: string;
@@ -33,7 +37,7 @@ const TabButton = ({
   isActive,
   onPress,
   colors,
-  styles
+  styles,
 }: {
   tab: TabItem;
   isActive: boolean;
@@ -41,36 +45,39 @@ const TabButton = ({
   colors: any;
   styles: any;
 }) => {
-  const progress = useDerivedValue(() => {
-    return withSpring(isActive ? 1 : 0, {
-      damping: 25,
-      stiffness: 220,
-      mass: 0.6,
+  const progress = useSharedValue(isActive ? 1 : 0);
+
+  useEffect(() => {
+    progress.value = withTiming(isActive ? 1 : 0, {
+      duration: BOTTOM_BAR_DURATION,
+      easing: BOTTOM_BAR_EASING,
     });
-  });
+  }, [isActive]);
 
-  const iconStyle = useAnimatedStyle(() => {
-    return {
-      color: interpolateColor(
-        progress.value,
-        [0, 0.9, 1],
-        [colors.muted, colors.muted, colors.onPrimary]
-      ),
-    };
-  });
+  const iconStyle = useAnimatedStyle(() => ({
+    color: interpolateColor(
+      progress.value,
+      [0, 0.9, 1],
+      [colors.muted, colors.muted, colors.onPrimary]
+    ),
+  }));
 
-  const labelStyle = useAnimatedStyle(() => {
-    return {
-      color: interpolateColor(
-        progress.value,
-        [0, 0.9, 1],
-        [colors.muted, colors.muted, colors.primary]
-      ),
-    };
-  });
+  const labelStyle = useAnimatedStyle(() => ({
+    color: interpolateColor(
+      progress.value,
+      [0, 0.9, 1],
+      [colors.muted, colors.muted, colors.primary]
+    ),
+  }));
 
   return (
-    <Pressable onPress={onPress} style={styles.tabSlot}>
+    <Pressable
+      onPress={onPress}
+      style={styles.tabSlot}
+      accessibilityRole="tab"
+      accessibilityLabel={tab.label}
+      accessibilityState={{ selected: isActive }}
+    >
       <View style={styles.tabItem}>
         <View style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
           <View style={styles.iconContainer}>
@@ -101,14 +108,40 @@ export const BottomBar = ({
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const styles = useMemo(() => createStyles(colors, insets.bottom), [colors, insets.bottom]);
+  const reducedMotion = useReducedMotion();
 
   const [containerWidth, setContainerWidth] = useState(0);
-  const activeIndex = tabs.findIndex(t => t.id === activeTab);
+  const activeIndex = Math.max(0, tabs.findIndex(t => t.id === activeTab));
 
-  // Precise layout calculations
   const horizontalPadding = spacing.s4;
   const availableWidth = containerWidth - (horizontalPadding * 2.1);
-  const slotWidth = availableWidth / tabs.length;
+  const slotWidth = tabs.length > 0 ? availableWidth / tabs.length : 0;
+
+  const hasMounted = useRef(false);
+  const translateX = useSharedValue(0);
+  const sliderOpacity = useSharedValue(1);
+
+  useEffect(() => {
+    if (containerWidth <= 0) return;
+    const targetX = horizontalPadding + (activeIndex * slotWidth) + (slotWidth / 2) - 20;
+
+    if (!hasMounted.current) {
+      hasMounted.current = true;
+      translateX.value = targetX;
+      return;
+    }
+
+    if (reducedMotion) {
+      translateX.value = targetX;
+      sliderOpacity.value = 0.7;
+      sliderOpacity.value = withTiming(1, { duration: BOTTOM_BAR_DURATION });
+    } else {
+      translateX.value = withTiming(targetX, {
+        duration: BOTTOM_BAR_DURATION,
+        easing: BOTTOM_BAR_EASING,
+      });
+    }
+  }, [containerWidth, activeIndex, slotWidth, horizontalPadding, reducedMotion]);
 
   const onLayout = (event: LayoutChangeEvent) => {
     setContainerWidth(event.nativeEvent.layout.width);
@@ -117,27 +150,17 @@ export const BottomBar = ({
   const sliderStyle = useAnimatedStyle(() => {
     if (containerWidth === 0) return { opacity: 0 };
 
-    const targetX = horizontalPadding + (activeIndex * slotWidth) + (slotWidth / 2) - 20;
-
     return {
       width: 40,
       height: 40,
       borderRadius: 20,
       backgroundColor: colors.primary,
       position: 'absolute',
-      top: spacing.s5 + 2, // Centered vertically on the 44px icon container
-      transform: [
-        { 
-          translateX: withSpring(targetX, {
-            damping: 25,
-            stiffness: 220,
-            mass: 0.6,
-          }) 
-        },
-      ],
-      opacity: 1,
+      top: spacing.s5 + 2,
+      transform: [{ translateX: translateX.value }],
+      opacity: sliderOpacity.value,
     };
-  }, [containerWidth, activeIndex, slotWidth]);
+  }, [containerWidth, colors.primary]);
 
   const handlePress = (id: string) => {
     if (id !== activeTab) {
@@ -147,7 +170,7 @@ export const BottomBar = ({
   };
 
   return (
-    <View style={styles.container} onLayout={onLayout}>
+    <View style={styles.container} onLayout={onLayout} accessibilityRole="tablist">
       {containerWidth > 0 && (
         <Animated.View style={sliderStyle} />
       )}

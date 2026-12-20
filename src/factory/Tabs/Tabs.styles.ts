@@ -1,12 +1,14 @@
 import { StyleSheet } from 'react-native';
 import { ThemeColors, spacing, rounded } from '../factory';
 
-export const createStyles = (colors: ThemeColors) =>
+export const createStyles = (colors: ThemeColors, isDark: boolean) =>
   StyleSheet.create({
     container: {
       flexDirection: 'row',
       backgroundColor: colors.surfaceVariant,
       borderRadius: rounded.full,
+      borderWidth: 1,
+      borderColor: colors.border,
       padding: spacing.s3,
       position: 'relative',
       height: 40,
@@ -16,12 +18,14 @@ export const createStyles = (colors: ThemeColors) =>
       position: 'absolute',
       backgroundColor: colors.surface,
       borderRadius: rounded.full,
-      height: 32,
+      height: 30,
+      borderWidth: isDark ? 1 : 0,
+      borderColor: isDark ? colors.border : 'transparent',
       shadowColor: '#000',
-      shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.1,
-      shadowRadius: 4,
-      elevation: 2,
+      shadowOffset: { width: 0, height: 1 },
+      shadowOpacity: isDark ? 0 : 0.08,
+      shadowRadius: 3,
+      elevation: isDark ? 0 : 2,
     },
     tab: {
       flex: 1,
@@ -32,10 +36,11 @@ export const createStyles = (colors: ThemeColors) =>
     },
     tabText: {
       fontSize: 13,
-      fontWeight: '600',
-      color: colors.foreground,
+      fontWeight: '500',
+      color: colors.muted,
     },
     activeTabText: {
+      fontWeight: '600',
       color: colors.foreground,
     },
   });

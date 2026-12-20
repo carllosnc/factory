@@ -12,6 +12,7 @@ import Animated, {
   withRepeat,
   interpolate,
   Easing,
+  useReducedMotion,
 } from 'react-native-reanimated';
 
 import { useTheme } from '../ThemeContext';
@@ -90,6 +91,7 @@ export const ProgressBar = ({
   testID,
 }: ProgressBarProps) => {
   const { colors } = useTheme();
+  const reducedMotion = useReducedMotion();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const activeColor = useVariantColor(variant, color);
   const trackHeight = PROGRESS_SIZES[size];
@@ -100,13 +102,17 @@ export const ProgressBar = ({
   const indeterminateProgress = useSharedValue(0);
 
   useEffect(() => {
-    progress.value = withTiming(clampedValue, {
-      duration: PROGRESS_ANIMATION_DURATION,
-    });
-  }, [clampedValue]);
+    if (reducedMotion) {
+      progress.value = clampedValue;
+    } else {
+      progress.value = withTiming(clampedValue, {
+        duration: PROGRESS_ANIMATION_DURATION,
+      });
+    }
+  }, [clampedValue, reducedMotion]);
 
   useEffect(() => {
-    if (indeterminate) {
+    if (indeterminate && !reducedMotion) {
       indeterminateProgress.value = 0;
       indeterminateProgress.value = withRepeat(
         withTiming(1, {
@@ -119,7 +125,7 @@ export const ProgressBar = ({
     } else {
       indeterminateProgress.value = 0;
     }
-  }, [indeterminate]);
+  }, [indeterminate, reducedMotion]);
 
   const handleLayout = (event: LayoutChangeEvent) => {
     const measuredWidth = event.nativeEvent.layout.width;
@@ -134,6 +140,13 @@ export const ProgressBar = ({
 
   const indicatorWidth = Math.max(24, trackWidth * 0.35);
   const indeterminateStyle = useAnimatedStyle(() => {
+    if (reducedMotion) {
+      return {
+        width: '100%',
+        opacity: 0.65,
+        transform: [{ translateX: 0 }],
+      };
+    }
     const translateX = interpolate(
       indeterminateProgress.value,
       [0, 1],
@@ -141,6 +154,7 @@ export const ProgressBar = ({
     );
     return {
       width: indicatorWidth,
+      opacity: 1,
       transform: [{ translateX }],
     };
   });
@@ -202,6 +216,7 @@ export const CircularProgress = ({
   testID,
 }: CircularProgressProps) => {
   const { colors } = useTheme();
+  const reducedMotion = useReducedMotion();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const activeColor = useVariantColor(variant, color);
   const resolvedTrackColor = trackColor ?? colors.surfaceVariant;
@@ -212,13 +227,17 @@ export const CircularProgress = ({
   const spin = useSharedValue(0);
 
   useEffect(() => {
-    progress.value = withTiming(clampedValue, {
-      duration: PROGRESS_ANIMATION_DURATION,
-    });
-  }, [clampedValue]);
+    if (reducedMotion) {
+      progress.value = clampedValue;
+    } else {
+      progress.value = withTiming(clampedValue, {
+        duration: PROGRESS_ANIMATION_DURATION,
+      });
+    }
+  }, [clampedValue, reducedMotion]);
 
   useEffect(() => {
-    if (indeterminate) {
+    if (indeterminate && !reducedMotion) {
       spin.value = 0;
       spin.value = withRepeat(
         withTiming(360, {
@@ -231,7 +250,7 @@ export const CircularProgress = ({
     } else {
       spin.value = 0;
     }
-  }, [indeterminate]);
+  }, [indeterminate, reducedMotion]);
 
   const rightHalfAnimatedStyle = useAnimatedStyle(() => {
     const deg = interpolate(progress.value, [0, 50], [-180, 0]);

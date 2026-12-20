@@ -6,12 +6,13 @@ import {
   StyleProp,
 } from 'react-native';
 import * as Haptics from 'expo-haptics';
-import Animated, { 
-  useAnimatedStyle, 
-  withTiming, 
+import Animated, {
+  useAnimatedStyle,
+  withTiming,
   useSharedValue,
   interpolateColor,
-  withSpring
+  Easing,
+  useReducedMotion,
 } from 'react-native-reanimated';
 
 import { createStyles } from './Switch.styles';
@@ -28,6 +29,9 @@ export interface SwitchProps {
   disabled?: boolean;
 }
 
+const SWITCH_DURATION = 150;
+const SWITCH_EASING = Easing.bezier(0.2, 0, 0, 1);
+
 export const Switch = ({
   title,
   subtitle,
@@ -39,7 +43,8 @@ export const Switch = ({
 }: SwitchProps) => {
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
-  
+  const reducedMotion = useReducedMotion();
+
   const handlePress = () => {
     if (!disabled) {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
@@ -48,10 +53,21 @@ export const Switch = ({
   };
 
   const switchValue = useSharedValue(value ? 1 : 0);
+  const thumbPosition = useSharedValue(value ? 20 : 0);
 
   React.useEffect(() => {
-    switchValue.value = withTiming(value ? 1 : 0, { duration: 50 });
-  }, [value]);
+    const target = value ? 1 : 0;
+    switchValue.value = withTiming(target, {
+      duration: SWITCH_DURATION,
+      easing: SWITCH_EASING,
+    });
+    thumbPosition.value = reducedMotion
+      ? target * 20
+      : withTiming(target * 20, {
+          duration: SWITCH_DURATION,
+          easing: SWITCH_EASING,
+        });
+  }, [value, reducedMotion]);
 
   const animatedTrackStyle = useAnimatedStyle(() => {
     const backgroundColor = interpolateColor(
@@ -66,11 +82,7 @@ export const Switch = ({
   });
 
   const animatedThumbStyle = useAnimatedStyle(() => ({
-    transform: [{ 
-      translateX: withTiming(switchValue.value * 20, {
-        duration: 50,
-      }) 
-    }],
+    transform: [{ translateX: thumbPosition.value }],
   }));
 
   return (
@@ -100,11 +112,13 @@ export const Switch = ({
           </View>
 
           <Animated.View style={[styles.switchBase, animatedTrackStyle]}>
-            <Animated.View style={[
-              styles.switchThumb,
-              animatedThumbStyle,
-              disabled && { shadowOpacity: 0, elevation: 0 }
-            ]} />
+            <Animated.View
+              style={[
+                styles.switchThumb,
+                animatedThumbStyle,
+                disabled && { shadowOpacity: 0, elevation: 0 },
+              ]}
+            />
           </Animated.View>
         </View>
       )}

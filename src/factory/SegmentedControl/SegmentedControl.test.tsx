@@ -87,4 +87,51 @@ describe('SegmentedControl', () => {
     expect(onChange).not.toHaveBeenCalled();
     expect(getByText('Selection locked')).toBeTruthy();
   });
+
+  it('uses concentric thumb radius and flat elevation when disabled', () => {
+    const { getByTestId } = render(
+      <SegmentedControl
+        options={['Active', 'Archived']}
+        value="Active"
+        onChange={() => {}}
+        disabled
+        testID="disabled-seg"
+      />
+    );
+
+    const track = getByTestId('disabled-seg');
+    fireEvent(track, 'layout', { nativeEvent: { layout: { width: 310 } } });
+
+    const thumb = getByTestId('disabled-seg-thumb');
+    const flatStyles = Array.isArray(thumb.props.style)
+      ? Object.assign({}, ...thumb.props.style.filter(Boolean))
+      : thumb.props.style;
+
+    expect(flatStyles.borderRadius).toBe(7);
+    expect(flatStyles.elevation).toBe(0);
+    expect(flatStyles.shadowOpacity).toBe(0);
+  });
+
+  it('renders cleanly under reduced motion', () => {
+    const reanimated = require('react-native-reanimated');
+    reanimated.useReducedMotion.mockReturnValue(true);
+
+    const onChange = jest.fn();
+    const { getByTestId, getByText } = render(
+      <SegmentedControl
+        options={['Daily', 'Weekly', 'Monthly']}
+        value="Weekly"
+        onChange={onChange}
+        testID="rm-seg"
+      />
+    );
+
+    fireEvent(getByTestId('rm-seg'), 'layout', {
+      nativeEvent: { layout: { width: 310 } },
+    });
+    fireEvent.press(getByText('Monthly'));
+
+    expect(onChange).toHaveBeenCalledWith('Monthly', 2);
+    reanimated.useReducedMotion.mockReturnValue(false);
+  });
 });

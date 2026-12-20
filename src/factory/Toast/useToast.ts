@@ -6,6 +6,7 @@ import {
   withTiming,
   runOnJS,
   Easing,
+  useReducedMotion,
 } from 'react-native-reanimated';
 import { useTheme } from '../ThemeContext';
 import { colors as tokens } from '../factory';
@@ -66,6 +67,11 @@ export interface UseToastItemProps extends ToastOptions {
   visible?: boolean;
 }
 
+const TOAST_ENTER_DURATION = 250;
+const TOAST_EXIT_DURATION = 150;
+const TOAST_ENTER_EASING = Easing.bezier(0.2, 0, 0, 1);
+const TOAST_EXIT_EASING = Easing.out(Easing.ease);
+
 export const useToastItem = ({
   id,
   message,
@@ -79,10 +85,13 @@ export const useToastItem = ({
   icon,
 }: UseToastItemProps) => {
   const { colors, isDark } = useTheme();
+  const reducedMotion = useReducedMotion();
   const [contentHeight, setContentHeight] = useState(80);
-  const translateY = useSharedValue(-150);
+  const stackOffset = index * 10;
+  const targetY = 60 - stackOffset;
+  const translateY = useSharedValue(reducedMotion ? targetY : targetY - 16);
   const opacity = useSharedValue(0);
-  const scale = useSharedValue(0.9);
+  const scale = useSharedValue(reducedMotion ? 1 : 0.96);
 
   const displayMessage = message || description || '';
   const displayVariant = variant || type || 'normal';
@@ -90,39 +99,71 @@ export const useToastItem = ({
   useEffect(() => {
     if (visible && onHide) {
       const timer = setTimeout(() => {
-        translateY.value = withTiming(-150, {
-          duration: 400,
-          easing: Easing.in(Easing.back(1))
-        });
-        opacity.value = withTiming(0, { duration: 300 }, () => {
-          if (onHide) runOnJS(onHide)(id);
-        });
+        if (!reducedMotion) {
+          translateY.value = withTiming(targetY - 12, {
+            duration: TOAST_EXIT_DURATION,
+            easing: TOAST_EXIT_EASING,
+          });
+        }
+        opacity.value = withTiming(
+          0,
+          { duration: TOAST_EXIT_DURATION, easing: TOAST_EXIT_EASING },
+          () => {
+            if (onHide) runOnJS(onHide)(id);
+          }
+        );
       }, duration);
 
       return () => clearTimeout(timer);
     }
-  }, [visible, duration, id, onHide]);
+  }, [visible, duration, id, onHide, reducedMotion, targetY]);
 
   useEffect(() => {
     const isVisible = visible && index < 3;
-    const stackOffset = index * 10;
     const stackScale = 1 - index * 0.05;
 
-    translateY.value = withTiming(isVisible ? 60 - stackOffset : -150, {
-      duration: 500,
-      easing: Easing.out(Easing.back(1.5)),
-    });
-    opacity.value = withTiming(isVisible ? 1 : 0, { duration: 400 });
-    scale.value = withTiming(isVisible ? stackScale : 0.8, {
-      duration: 500,
-      easing: Easing.out(Easing.back(1.5))
-    });
-  }, [index, visible]);
+    if (reducedMotion) {
+      translateY.value = targetY;
+      scale.value = stackScale;
+      opacity.value = withTiming(isVisible ? 1 : 0, {
+        duration: TOAST_EXIT_DURATION,
+      });
+      return;
+    }
+
+    if (isVisible) {
+      translateY.value = withTiming(targetY, {
+        duration: TOAST_ENTER_DURATION,
+        easing: TOAST_ENTER_EASING,
+      });
+      opacity.value = withTiming(1, {
+        duration: TOAST_ENTER_DURATION,
+        easing: TOAST_ENTER_EASING,
+      });
+      scale.value = withTiming(stackScale, {
+        duration: TOAST_ENTER_DURATION,
+        easing: TOAST_ENTER_EASING,
+      });
+    } else {
+      translateY.value = withTiming(targetY - 12, {
+        duration: TOAST_EXIT_DURATION,
+        easing: TOAST_EXIT_EASING,
+      });
+      opacity.value = withTiming(0, {
+        duration: TOAST_EXIT_DURATION,
+        easing: TOAST_EXIT_EASING,
+      });
+      scale.value = withTiming(0.96, {
+        duration: TOAST_EXIT_DURATION,
+        easing: TOAST_EXIT_EASING,
+      });
+    }
+  }, [index, visible, reducedMotion, targetY]);
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [
       { translateY: translateY.value },
-      { scale: scale.value }
+      { scale: scale.value },
     ],
     opacity: opacity.value,
     zIndex: 1000 - index,
