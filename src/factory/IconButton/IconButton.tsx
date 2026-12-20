@@ -7,6 +7,7 @@ import {
   TextStyle,
   LayoutChangeEvent,
   StyleProp,
+  Text as RNText,
 } from 'react-native';
 import Animated, {
   useAnimatedStyle,
@@ -136,7 +137,9 @@ export const IconButton = ({
           styles.badge,
           isMultiChar && { right: -6, paddingHorizontal: 5 }
         ]}>
-          <Text style={styles.badgeText}>{badge > 99 ? '99+' : badge}</Text>
+          <RNText style={styles.badgeText} numberOfLines={1}>
+            {badge > 99 ? '99+' : badge}
+          </RNText>
         </View>
       );
     }
