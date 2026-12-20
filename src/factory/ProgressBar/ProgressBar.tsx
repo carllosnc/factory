@@ -253,16 +253,16 @@ export const CircularProgress = ({
   }, [indeterminate, reducedMotion]);
 
   const rightHalfAnimatedStyle = useAnimatedStyle(() => {
-    const deg = interpolate(progress.value, [0, 50], [-180, 0]);
-    const clampedDeg = Math.min(0, Math.max(-180, deg));
+    const deg = interpolate(progress.value, [0, 50], [-135, 45]);
+    const clampedDeg = Math.min(45, Math.max(-135, deg));
     return {
       transform: [{ rotate: `${clampedDeg}deg` }],
     };
   });
 
   const leftHalfAnimatedStyle = useAnimatedStyle(() => {
-    const deg = interpolate(progress.value, [50, 100], [-180, 0]);
-    const clampedDeg = Math.min(0, Math.max(-180, deg));
+    const deg = interpolate(progress.value, [50, 100], [-135, 45]);
+    const clampedDeg = Math.min(45, Math.max(-135, deg));
     return {
       transform: [{ rotate: `${clampedDeg}deg` }],
       opacity: progress.value > 50 ? 1 : 0,
