@@ -58,7 +58,7 @@ export const styles = (colors: ThemeColors) => StyleSheet.create({
     borderColor: colors.background,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 2,
+    paddingHorizontal: 4,
     zIndex: 10,
   },
   dotBadge: {
@@ -76,8 +76,9 @@ export const styles = (colors: ThemeColors) => StyleSheet.create({
   badgeText: {
     color: colors.onError,
     fontSize: 10,
-    lineHeight: 12,
-    fontWeight: 'bold',
+    lineHeight: 10,
+    fontWeight: '700',
+    textAlign: 'center',
     includeFontPadding: false,
     textAlignVertical: 'center',
   },

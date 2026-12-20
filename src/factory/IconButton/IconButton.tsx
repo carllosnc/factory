@@ -134,7 +134,7 @@ export const IconButton = ({
       return (
         <View style={[
           styles.badge,
-          isMultiChar && { borderRadius: 10, paddingHorizontal: 4 }
+          isMultiChar && { right: -6, paddingHorizontal: 5 }
         ]}>
           <Text style={styles.badgeText}>{badge > 99 ? '99+' : badge}</Text>
         </View>
