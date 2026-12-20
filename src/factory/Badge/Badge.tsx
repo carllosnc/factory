@@ -153,6 +153,7 @@ export const Badge = ({
             styles.countText,
             {
               fontSize: sizeConfig.fontSize,
+              lineHeight: sizeConfig.lineHeight,
               color: palette.solidText,
             },
           ]}
@@ -191,7 +192,11 @@ export const Badge = ({
         <Text
           style={[
             styles.text,
-            { fontSize: sizeConfig.fontSize, color: palette.pillText },
+            {
+              fontSize: sizeConfig.fontSize,
+              lineHeight: sizeConfig.lineHeight,
+              color: palette.pillText,
+            },
           ]}
         >
           {content}

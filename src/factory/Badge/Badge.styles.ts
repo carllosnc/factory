@@ -3,20 +3,22 @@ import { rounded, spacing, ThemeColors } from '../factory';
 
 export const BADGE_SIZES = {
   sm: {
-    paddingHorizontal: spacing.s4,
+    paddingHorizontal: spacing.s5,
     paddingVertical: spacing.s2,
     fontSize: 11,
+    lineHeight: 14,
     minHeight: 20,
     dotSize: 8,
-    countMinWidth: 18,
+    countMinWidth: 20,
   },
   md: {
-    paddingHorizontal: spacing.s5,
+    paddingHorizontal: spacing.s6,
     paddingVertical: spacing.s3,
     fontSize: 12,
+    lineHeight: 16,
     minHeight: 24,
     dotSize: 10,
-    countMinWidth: 22,
+    countMinWidth: 24,
   },
 } as const;
 
@@ -35,6 +37,7 @@ export const createStyles = (colors: ThemeColors) =>
     text: {
       fontWeight: '600',
       includeFontPadding: false,
+      textAlignVertical: 'center',
     },
     dot: {
       borderRadius: rounded.full,
@@ -51,5 +54,6 @@ export const createStyles = (colors: ThemeColors) =>
       fontWeight: '700',
       color: colors.onPrimary,
       includeFontPadding: false,
+      textAlignVertical: 'center',
     },
   });
