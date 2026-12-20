@@ -140,7 +140,7 @@ export const SearchBar = ({
     ? colors.error
     : isFocused
       ? colors.primary
-      : colors.muted;
+      : colors.foregroundMuted;
 
   return (
     <View style={[styles.wrapper, containerStyle]} testID={testID}>
@@ -161,7 +161,7 @@ export const SearchBar = ({
             value={value}
             onChangeText={onChangeText}
             placeholder={placeholder}
-            placeholderTextColor={colors.muted}
+            placeholderTextColor={colors.foregroundMuted}
             editable={!disabled}
             returnKeyType="search"
             autoCorrect={false}
@@ -198,7 +198,7 @@ export const SearchBar = ({
                   ]}
                   testID={testID ? `${testID}-clear` : 'searchbar-clear'}
                 >
-                  <Feather name="x-circle" size={16} color={colors.muted} />
+                  <Feather name="x-circle" size={16} color={colors.foregroundMuted} />
                 </Pressable>
               </Animated.View>
             )

@@ -57,7 +57,7 @@ export const Input = ({
     const borderColor = interpolateColor(
       focusValue.value,
       [0, 1],
-      [error ? colors.error : colors.border, error ? colors.error : colors.primary]
+      [error ? colors.error : colors.borderStrong, error ? colors.error : colors.primary]
     );
 
     return {
@@ -80,7 +80,7 @@ export const Input = ({
 
         <TextInput
           style={[styles.input, inputStyle]}
-          placeholderTextColor={colors.muted}
+          placeholderTextColor={colors.foregroundMuted}
           onFocus={handleFocus}
           onBlur={handleBlur}
           accessibilityLabel={accessibilityLabel ?? label}

@@ -39,7 +39,7 @@ export const createStyles = (colors: ThemeColors, bottomInset: number = 0) =>
     label: {
       fontSize: 12,
       fontWeight: '600',
-      color: colors.muted,
+      color: colors.foregroundMuted,
       marginTop: 2,
     },
     activeLabel: {

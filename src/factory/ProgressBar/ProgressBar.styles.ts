@@ -32,12 +32,12 @@ export const createStyles = (colors: ThemeColors) =>
     valueText: {
       fontSize: typography.xs,
       fontWeight: '600',
-      color: colors.muted,
+      color: colors.foregroundMuted,
     },
     track: {
       width: '100%',
       borderRadius: rounded.full,
-      backgroundColor: colors.surfaceVariant,
+      backgroundColor: colors.surfaceSubtle,
       overflow: 'hidden',
     },
     fill: {

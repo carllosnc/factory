@@ -174,7 +174,7 @@ export function Select<T = string>(props: SelectProps<T>) {
         <Feather
           name={isOpen ? 'chevron-up' : 'chevron-down'}
           size={18}
-          color={colors.muted}
+          color={colors.foregroundMuted}
         />
       </Pressable>
 
@@ -213,12 +213,12 @@ export function Select<T = string>(props: SelectProps<T>) {
 
         {searchable && (
           <View style={styles.searchContainer}>
-            <Feather name="search" size={16} color={colors.muted} />
+            <Feather name="search" size={16} color={colors.foregroundMuted} />
             <TextInput
               value={query}
               onChangeText={setQuery}
               placeholder={searchPlaceholder}
-              placeholderTextColor={colors.muted}
+              placeholderTextColor={colors.foregroundMuted}
               style={styles.searchInput}
               accessibilityLabel={searchPlaceholder}
               testID={testID ? `${testID}-search` : 'select-search'}
@@ -230,7 +230,7 @@ export function Select<T = string>(props: SelectProps<T>) {
                 accessibilityLabel="Clear search"
                 hitSlop={6}
               >
-                <Feather name="x-circle" size={16} color={colors.muted} />
+                <Feather name="x-circle" size={16} color={colors.foregroundMuted} />
               </Pressable>
             )}
           </View>

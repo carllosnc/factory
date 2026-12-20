@@ -10,7 +10,7 @@ export const createStyles = (colors: ThemeColors, isDark: boolean) =>
       overflow: 'hidden',
     },
     elevated: {
-      backgroundColor: isDark ? colors.surface : colors.surfaceLight,
+      backgroundColor: colors.surface,
       borderWidth: 1,
       borderColor: colors.border,
       shadowColor: '#0f172a',
@@ -22,10 +22,10 @@ export const createStyles = (colors: ThemeColors, isDark: boolean) =>
     outlined: {
       backgroundColor: colors.surface,
       borderWidth: 1.5,
-      borderColor: colors.border,
+      borderColor: colors.borderStrong,
     },
     filled: {
-      backgroundColor: colors.surfaceVariant,
+      backgroundColor: colors.surfaceSubtle,
     },
     padded: {
       padding: spacing.s7,
@@ -49,7 +49,7 @@ export const createStyles = (colors: ThemeColors, isDark: boolean) =>
       color: colors.foreground,
     },
     headerSubtitle: {
-      color: colors.muted,
+      color: colors.foregroundMuted,
     },
     headerSlot: {
       justifyContent: 'center',

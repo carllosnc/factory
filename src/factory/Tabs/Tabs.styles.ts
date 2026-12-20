@@ -5,7 +5,7 @@ export const createStyles = (colors: ThemeColors, isDark: boolean) =>
   StyleSheet.create({
     container: {
       flexDirection: 'row',
-      backgroundColor: colors.surfaceVariant,
+      backgroundColor: colors.surfaceSubtle,
       borderRadius: rounded.full,
       borderWidth: 1,
       borderColor: colors.border,
@@ -16,11 +16,11 @@ export const createStyles = (colors: ThemeColors, isDark: boolean) =>
     },
     indicator: {
       position: 'absolute',
-      backgroundColor: colors.surface,
+      backgroundColor: colors.surfaceElevated,
       borderRadius: rounded.full,
       height: 30,
       borderWidth: isDark ? 1 : 0,
-      borderColor: isDark ? colors.border : 'transparent',
+      borderColor: isDark ? colors.borderStrong : 'transparent',
       shadowColor: '#000',
       shadowOffset: { width: 0, height: 1 },
       shadowOpacity: isDark ? 0 : 0.08,
@@ -37,7 +37,7 @@ export const createStyles = (colors: ThemeColors, isDark: boolean) =>
     tabText: {
       fontSize: 13,
       fontWeight: '500',
-      color: colors.muted,
+      color: colors.foregroundMuted,
     },
     activeTabText: {
       fontWeight: '600',

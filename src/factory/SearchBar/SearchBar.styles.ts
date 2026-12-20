@@ -21,7 +21,7 @@ export const createStyles = (colors: ThemeColors) =>
       height: 44,
       backgroundColor: colors.surface,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: colors.borderStrong,
       paddingHorizontal: spacing.s6,
       gap: spacing.s5,
     },

@@ -2,7 +2,6 @@ import React, { useMemo } from 'react';
 import { View, Pressable, ViewStyle, StyleProp } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 
-import { colors as baseColors } from '../factory';
 import { useTheme } from '../ThemeContext';
 import { Text } from '../Text/Text';
 import { createStyles } from './Alert.styles';
@@ -46,42 +45,42 @@ export const Alert = ({
   accessibilityLabel,
   testID,
 }: AlertProps) => {
-  const { colors, isDark } = useTheme();
+  const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
 
   const variantConfig = useMemo(() => {
     switch (variant) {
       case 'success':
         return {
-          backgroundColor: isDark ? baseColors.success.t950 : baseColors.success.t50,
-          borderColor: isDark ? baseColors.success.t800 : baseColors.success.t200,
-          accentColor: isDark ? baseColors.success.t300 : baseColors.success.t700,
+          backgroundColor: colors.successSubtle,
+          borderColor: colors.success,
+          accentColor: colors.success,
           iconName: 'check-circle' as const,
         };
       case 'warning':
         return {
-          backgroundColor: isDark ? baseColors.warning.t950 : baseColors.warning.t50,
-          borderColor: isDark ? baseColors.warning.t800 : baseColors.warning.t200,
-          accentColor: isDark ? baseColors.warning.t300 : baseColors.warning.t700,
+          backgroundColor: colors.warningSubtle,
+          borderColor: colors.warning,
+          accentColor: colors.warning,
           iconName: 'alert-triangle' as const,
         };
       case 'error':
         return {
-          backgroundColor: isDark ? baseColors.error.t950 : baseColors.error.t50,
-          borderColor: isDark ? baseColors.error.t800 : baseColors.error.t200,
-          accentColor: isDark ? baseColors.error.t300 : baseColors.error.t700,
+          backgroundColor: colors.errorSubtle,
+          borderColor: colors.error,
+          accentColor: colors.error,
           iconName: 'alert-circle' as const,
         };
       case 'info':
       default:
         return {
-          backgroundColor: isDark ? baseColors.primary.t950 : baseColors.primary.t50,
-          borderColor: isDark ? baseColors.primary.t800 : baseColors.primary.t200,
-          accentColor: isDark ? baseColors.primary.t300 : baseColors.primary.t700,
+          backgroundColor: colors.primarySubtle,
+          borderColor: colors.primary,
+          accentColor: colors.primary,
           iconName: 'info' as const,
         };
     }
-  }, [variant, isDark]);
+  }, [variant, colors]);
 
   return (
     <View

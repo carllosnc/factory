@@ -18,7 +18,7 @@ export const createStyles = (colors: ThemeColors) =>
     },
     circle: {
       borderRadius: rounded.full,
-      backgroundColor: colors.surfaceVariant,
+      backgroundColor: colors.surfaceSubtle,
       alignItems: 'center',
       justifyContent: 'center',
       overflow: 'hidden',
@@ -59,7 +59,7 @@ export const createStyles = (colors: ThemeColors) =>
     },
     overflowBadge: {
       borderRadius: rounded.full,
-      backgroundColor: colors.surfaceVariant,
+      backgroundColor: colors.surfaceSubtle,
       borderWidth: 2,
       borderColor: colors.surface,
       alignItems: 'center',

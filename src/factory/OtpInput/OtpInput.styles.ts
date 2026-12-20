@@ -16,7 +16,7 @@ export const OTP_SIZES = {
 
 export type OtpInputSize = keyof typeof OTP_SIZES;
 
-export const createStyles = (colors: ThemeColors, isDark: boolean) =>
+export const createStyles = (colors: ThemeColors, _isDark?: boolean) =>
   StyleSheet.create({
     wrapper: {
       alignItems: 'center',
@@ -25,7 +25,7 @@ export const createStyles = (colors: ThemeColors, isDark: boolean) =>
     label: {
       fontSize: typography.xs,
       fontWeight: '500',
-      color: colors.muted,
+      color: colors.foregroundMuted,
       alignSelf: 'flex-start',
     },
     row: {
@@ -37,26 +37,24 @@ export const createStyles = (colors: ThemeColors, isDark: boolean) =>
     cellBox: {
       borderRadius: rounded.md,
       borderWidth: 1.5,
-      borderColor: colors.border,
+      borderColor: colors.borderStrong,
       backgroundColor: colors.surface,
       alignItems: 'center',
       justifyContent: 'center',
     },
     cellBoxFilled: {
-      backgroundColor: isDark ? colors.surface : colors.surfaceLight,
+      backgroundColor: colors.surfaceElevated,
     },
     cellBoxFocused: {
       borderWidth: 2,
       borderColor: colors.primary,
-      backgroundColor: isDark
-        ? 'rgba(59, 130, 246, 0.12)'
-        : 'rgba(37, 99, 235, 0.08)',
+      backgroundColor: colors.primarySubtle,
     },
     cellBoxError: {
       borderColor: colors.error,
     },
     cellBoxDisabled: {
-      backgroundColor: colors.surface,
+      backgroundColor: colors.surfaceSubtle,
       borderColor: colors.border,
     },
     cellInput: {
@@ -72,12 +70,12 @@ export const createStyles = (colors: ThemeColors, isDark: boolean) =>
       color: colors.error,
     },
     cellInputDisabled: {
-      color: colors.muted,
+      color: colors.foregroundMuted,
       opacity: 0.6,
     },
     separator: {
       marginHorizontal: spacing.s2,
-      color: colors.muted,
+      color: colors.foregroundMuted,
       fontSize: typography.lg,
       fontWeight: '600',
     },

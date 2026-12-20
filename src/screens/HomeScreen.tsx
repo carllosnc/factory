@@ -41,7 +41,7 @@ type NavigationProp = NativeStackNavigationProp<RootStackParamList, 'Home'>;
 
 export const HomeScreen = () => {
   const navigation = useNavigation<NavigationProp>();
-  const { colors } = useTheme();
+  const { colors, isDark, toggleTheme } = useTheme();
 
   return (
     <Page
@@ -51,7 +51,11 @@ export const HomeScreen = () => {
         <Header
           title="Factory Design System"
           actions={[
-            { icon: <Feather name="settings" size={20} color="white" />, onPress: () => {} }
+            {
+              icon: <Feather name={isDark ? 'sun' : 'moon'} size={20} color={colors.foreground} />,
+              onPress: toggleTheme,
+              accessibilityLabel: isDark ? 'Switch to light mode' : 'Switch to dark mode',
+            },
           ]}
         />
       }

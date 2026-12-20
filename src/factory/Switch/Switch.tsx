@@ -73,7 +73,7 @@ export const Switch = ({
     const backgroundColor = interpolateColor(
       switchValue.value,
       [0, 1],
-      [colors.border, colors.primary]
+      [colors.borderStrong, colors.primary]
     );
 
     return {

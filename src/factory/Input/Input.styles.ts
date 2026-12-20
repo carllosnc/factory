@@ -9,7 +9,7 @@ export const createStyles = (colors: ThemeColors) => StyleSheet.create({
   label: {
     fontSize: 12,
     fontWeight: '500',
-    color: colors.muted,
+    color: colors.foregroundMuted,
     marginLeft: 2,
   },
   inputContainer: {
@@ -19,7 +19,7 @@ export const createStyles = (colors: ThemeColors) => StyleSheet.create({
     backgroundColor: colors.surface,
     borderRadius: 8,
     borderWidth: 1.5,
-    borderColor: colors.border,
+    borderColor: colors.borderStrong,
     paddingHorizontal: spacing.s7,
   },
   inputContainerFocused: {

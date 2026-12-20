@@ -22,7 +22,7 @@ export const createStyles = (colors: ThemeColors) => {
     },
     subtitle: {
       fontSize: 14,
-      color: colors.muted,
+      color: colors.foregroundMuted,
       marginTop: spacing.s2,
     },
     switchBase: {
@@ -36,7 +36,7 @@ export const createStyles = (colors: ThemeColors) => {
       width: 20,
       height: 20,
       borderRadius: 10,
-      backgroundColor: 'white',
+      backgroundColor: colors.onPrimary,
       shadowColor: '#000',
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.1,

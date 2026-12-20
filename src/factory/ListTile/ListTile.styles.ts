@@ -27,7 +27,7 @@ export const createStyles = (colors: ThemeColors) => StyleSheet.create({
   subtitle: {
     fontSize: 13,
     lineHeight: 18,
-    color: colors.muted,
+    color: colors.foregroundMuted,
     marginTop: spacing.s2,
   },
   leftIconContainer: {
@@ -39,7 +39,7 @@ export const createStyles = (colors: ThemeColors) => StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 10,
-    backgroundColor: colors.surfaceVariant,
+    backgroundColor: colors.surfaceSubtle,
   },
   rightIconContainer: {
     marginLeft: spacing.s6,

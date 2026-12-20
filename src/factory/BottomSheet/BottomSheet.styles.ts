@@ -30,7 +30,7 @@ export const createStyles = (colors: ThemeColors) => StyleSheet.create({
   handle: {
     width: 40,
     height: 4,
-    backgroundColor: colors.border,
+    backgroundColor: colors.borderStrong,
     borderRadius: 2,
     alignSelf: 'center',
     marginTop: spacing.s5,

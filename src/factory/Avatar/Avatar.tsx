@@ -8,7 +8,6 @@ import {
 } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 
-import { colors as baseColors } from '../factory';
 import { useTheme } from '../ThemeContext';
 import { Text } from '../Text/Text';
 import { AVATAR_SIZES, AvatarSize, createStyles } from './Avatar.styles';
@@ -75,16 +74,16 @@ export const Avatar = ({
   const statusColor = useMemo(() => {
     switch (status) {
       case 'online':
-        return baseColors.success.t500;
+        return colors.success;
       case 'busy':
-        return baseColors.error.t500;
+        return colors.error;
       case 'away':
-        return baseColors.warning.t500;
+        return colors.warning;
       case 'offline':
       default:
-        return colors.muted;
+        return colors.foregroundMuted;
     }
-  }, [status, colors.muted]);
+  }, [status, colors]);
 
   const computedLabel =
     accessibilityLabel ??
@@ -151,7 +150,7 @@ export const Avatar = ({
           <Feather
             name="user"
             size={sizeConfig.iconSize}
-            color={textColor ?? colors.muted}
+            color={textColor ?? colors.foregroundMuted}
           />
         )}
       </View>

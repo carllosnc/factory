@@ -53,7 +53,7 @@ export const createStyles = (colors: ThemeColors) =>
     description: {
       fontSize: typography.sm,
       lineHeight: 20,
-      color: colors.muted,
+      color: colors.foregroundMuted,
       textAlign: 'center',
       marginTop: spacing.s4,
     },

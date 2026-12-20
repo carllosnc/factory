@@ -9,7 +9,6 @@ import {
   useReducedMotion,
 } from 'react-native-reanimated';
 import { useTheme } from '../ThemeContext';
-import { colors as tokens } from '../factory';
 
 export type ToastVariant = 'success' | 'error' | 'message' | 'info' | 'normal';
 
@@ -178,32 +177,32 @@ export const useToastItem = ({
     switch (displayVariant) {
       case 'success':
         baseTheme = {
-          backgroundColor: isDark ? tokens.success.t900 : tokens.success.t600,
+          backgroundColor: colors.success,
           icon: 'checkmark-circle' as const,
-          iconColor: tokens.base.t50,
-          textColor: tokens.base.t50,
-          secondaryTextColor: `${tokens.base.t50}CC`,
+          iconColor: colors.onSuccess,
+          textColor: colors.onSuccess,
+          secondaryTextColor: colors.onSuccess,
           strokeColor: 'rgba(255,255,255,0.2)',
         };
         break;
       case 'error':
         baseTheme = {
-          backgroundColor: isDark ? tokens.error.t900 : tokens.error.t600,
+          backgroundColor: colors.error,
           icon: 'alert-circle' as const,
-          iconColor: tokens.base.t50,
-          textColor: tokens.base.t50,
-          secondaryTextColor: `${tokens.base.t50}CC`,
+          iconColor: colors.onError,
+          textColor: colors.onError,
+          secondaryTextColor: colors.onError,
           strokeColor: 'rgba(255,255,255,0.2)',
         };
         break;
       case 'info':
       case 'message':
         baseTheme = {
-          backgroundColor: isDark ? tokens.primary.t900 : tokens.primary.t600,
+          backgroundColor: colors.primary,
           icon: 'information-circle' as const,
-          iconColor: tokens.base.t50,
-          textColor: tokens.base.t50,
-          secondaryTextColor: `${tokens.base.t50}CC`,
+          iconColor: colors.onPrimary,
+          textColor: colors.onPrimary,
+          secondaryTextColor: colors.onPrimary,
           strokeColor: 'rgba(255,255,255,0.2)',
         };
         break;
@@ -212,9 +211,9 @@ export const useToastItem = ({
         baseTheme = {
           backgroundColor: colors.foreground,
           icon: 'notifications' as const,
-          iconColor: colors.background,
-          textColor: colors.background,
-          secondaryTextColor: `${colors.background}CC`,
+          iconColor: colors.foregroundInverted,
+          textColor: colors.foregroundInverted,
+          secondaryTextColor: colors.foregroundInverted,
           strokeColor: isDark ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.1)',
         };
         break;

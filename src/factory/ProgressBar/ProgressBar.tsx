@@ -219,7 +219,7 @@ export const CircularProgress = ({
   const reducedMotion = useReducedMotion();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const activeColor = useVariantColor(variant, color);
-  const resolvedTrackColor = trackColor ?? colors.surfaceVariant;
+  const resolvedTrackColor = trackColor ?? colors.surfaceSubtle;
   const clampedValue = clampProgress(value);
   const radius = size / 2;
 

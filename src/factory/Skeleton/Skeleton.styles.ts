@@ -1,18 +1,18 @@
 import { StyleSheet } from 'react-native';
-import { colors as baseColors, ThemeColors } from '../factory';
+import { ThemeColors } from '../factory';
 
 export const SKELETON_SHIMMER_DURATION = 1100;
 
 export const getSkeletonPalette = (colors: ThemeColors, isDark: boolean) => ({
-  base: isDark ? baseColors.base.t800 : baseColors.base.t200,
-  highlight: isDark ? baseColors.base.t700 : baseColors.base.t100,
-  surface: colors.surfaceVariant,
+  base: colors.surfaceSubtle,
+  highlight: isDark ? colors.surfaceElevated : colors.background,
+  surface: colors.surfaceSubtle,
 });
 
-export const createStyles = (colors: ThemeColors, isDark: boolean) =>
+export const createStyles = (colors: ThemeColors, _isDark?: boolean) =>
   StyleSheet.create({
     base: {
-      backgroundColor: isDark ? baseColors.base.t800 : baseColors.base.t200,
+      backgroundColor: colors.surfaceSubtle,
       overflow: 'hidden',
     },
     textGroup: {

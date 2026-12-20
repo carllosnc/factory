@@ -55,7 +55,7 @@ export const Text = ({
   const baseVariantStyle = variantStyles[variant];
 
   const finalStyle: TextStyle = {
-    color: muted ? colors.muted : (color || colors.foreground),
+    color: muted ? colors.foregroundMuted : (color || colors.foreground),
     fontSize: size ? typography[size] : baseVariantStyle.fontSize,
     lineHeight: size ? Math.round(typography[size] * 1.35) : baseVariantStyle.lineHeight,
     letterSpacing: size ? undefined : baseVariantStyle.letterSpacing,

@@ -15,7 +15,7 @@ import { useTheme } from '../ThemeContext';
 interface HeaderProps {
   title: string;
   onBackPress?: () => void;
-  actions?: { icon: React.ReactNode; onPress: () => void }[];
+  actions?: { icon: React.ReactNode; onPress: () => void; accessibilityLabel?: string }[];
   tabs?: string[];
   activeTab?: string;
   onTabPress?: (tab: string) => void;
@@ -29,15 +29,16 @@ export const Header = ({
   tabs = [],
   activeTab,
   onTabPress,
-  statusBarStyle = 'auto',
+  statusBarStyle,
 }: HeaderProps) => {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const { layout, scrollViewRef, onLayout, onTabLayout } = useHeader(activeTab);
+  const resolvedStatusBarStyle = statusBarStyle ?? (isDark ? 'light' : 'dark');
 
   return (
     <View style={styles.container} onLayout={onLayout}>
-      <StatusBar style={statusBarStyle} />
+      <StatusBar style={resolvedStatusBarStyle} />
       <View style={styles.inner}>
         <View style={styles.topSection}>
           <View style={styles.titleContainer}>
@@ -62,6 +63,8 @@ export const Header = ({
               <Pressable
                 key={index}
                 onPress={action.onPress}
+                accessibilityRole="button"
+                accessibilityLabel={action.accessibilityLabel}
                 style={({ pressed }) => [
                   styles.actionButton,
                   { opacity: pressed ? 0.7 : 1 }

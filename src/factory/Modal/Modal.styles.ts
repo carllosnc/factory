@@ -14,8 +14,10 @@ export const createStyles = (colors: ThemeColors) =>
       padding: spacing.s7,
     },
     modalContainer: {
-      backgroundColor: colors.surface,
+      backgroundColor: colors.surfaceElevated,
       borderRadius: rounded.xl,
+      borderWidth: 1,
+      borderColor: colors.border,
       width: '100%',
       maxWidth: 400,
       overflow: 'hidden',
@@ -50,7 +52,7 @@ export const createStyles = (colors: ThemeColors) =>
     },
     description: {
       fontSize: 16,
-      color: colors.muted,
+      color: colors.foregroundMuted,
       marginBottom: spacing.s4,
     },
     footer: {

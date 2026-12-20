@@ -176,7 +176,7 @@ export function SegmentedControl<T = string>({
         {normalizedOptions.map((option, index) => {
           const isSelected = index === selectedIndex;
           const isSegmentDisabled = disabled || Boolean(option.disabled);
-          const textColor = isSelected ? colors.foreground : colors.muted;
+          const textColor = isSelected ? colors.foreground : colors.foregroundMuted;
 
           return (
             <Pressable

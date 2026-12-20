@@ -61,7 +61,7 @@ export const Radio = ({
     const borderColor = interpolateColor(
       selectedValue.value,
       [0, 1],
-      [colors.border, colors.primary]
+      [colors.borderStrong, colors.primary]
     );
 
     return {

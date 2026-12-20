@@ -63,7 +63,7 @@ export const styles = (colors: ThemeColors) => StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 20,
-    backgroundColor: colors.surfaceVariant,
+    backgroundColor: colors.surfaceSubtle,
   },
   activeTab: {
     backgroundColor: colors.primary,

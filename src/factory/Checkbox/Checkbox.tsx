@@ -69,7 +69,7 @@ export const Checkbox = ({
     const borderColor = interpolateColor(
       checkScale.value,
       [0, 1],
-      [colors.border, colors.primary]
+      [colors.borderStrong, colors.primary]
     );
 
     return {
@@ -106,7 +106,7 @@ export const Checkbox = ({
           
           <Animated.View style={[styles.checkboxBase, animatedBoxStyle]}>
             <Animated.View style={animatedCheckStyle}>
-              <Feather name="check" size={16} color="white" />
+              <Feather name="check" size={16} color={colors.onPrimary} />
             </Animated.View>
           </Animated.View>
         </View>

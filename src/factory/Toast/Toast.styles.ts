@@ -31,6 +31,7 @@ export const styles = StyleSheet.create({
   },
   message: {
     color: 'rgba(255,255,255,0.8)',
+    opacity: 0.85,
     fontSize: 14,
     lineHeight: 20,
   },

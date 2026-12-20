@@ -10,7 +10,7 @@ export const createStyles = (colors: ThemeColors) =>
     label: {
       fontSize: typography.xs,
       fontWeight: '500',
-      color: colors.muted,
+      color: colors.foregroundMuted,
       marginLeft: 2,
     },
     trigger: {
@@ -21,7 +21,7 @@ export const createStyles = (colors: ThemeColors) =>
       backgroundColor: colors.surface,
       borderRadius: rounded.md,
       borderWidth: 1.5,
-      borderColor: colors.border,
+      borderColor: colors.borderStrong,
       paddingHorizontal: spacing.s7,
       gap: spacing.s5,
     },
@@ -29,7 +29,7 @@ export const createStyles = (colors: ThemeColors) =>
       borderColor: colors.primary,
     },
     triggerPressed: {
-      backgroundColor: colors.surfaceVariant,
+      backgroundColor: colors.surfaceSubtle,
       opacity: 0.9,
     },
     triggerError: {
@@ -44,7 +44,7 @@ export const createStyles = (colors: ThemeColors) =>
       color: colors.foreground,
     },
     triggerPlaceholder: {
-      color: colors.muted,
+      color: colors.foregroundMuted,
     },
     errorText: {
       fontSize: typography.xs,
@@ -83,7 +83,7 @@ export const createStyles = (colors: ThemeColors) =>
       width: 32,
       height: 32,
       borderRadius: rounded.full,
-      backgroundColor: colors.surfaceVariant,
+      backgroundColor: colors.surfaceSubtle,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -92,7 +92,7 @@ export const createStyles = (colors: ThemeColors) =>
       alignItems: 'center',
       height: 42,
       borderRadius: rounded.md,
-      backgroundColor: colors.background,
+      backgroundColor: colors.surfaceSubtle,
       borderWidth: 1,
       borderColor: colors.border,
       paddingHorizontal: spacing.s6,
@@ -118,7 +118,7 @@ export const createStyles = (colors: ThemeColors) =>
       gap: spacing.s5,
     },
     optionRowSelected: {
-      backgroundColor: colors.surfaceVariant,
+      backgroundColor: colors.surfaceSubtle,
     },
     optionRowDisabled: {
       opacity: 0.45,
@@ -142,14 +142,14 @@ export const createStyles = (colors: ThemeColors) =>
     },
     optionSubtitle: {
       fontSize: typography.xs,
-      color: colors.muted,
+      color: colors.foregroundMuted,
     },
     checkBox: {
       width: 22,
       height: 22,
       borderRadius: rounded.sm,
       borderWidth: 1.5,
-      borderColor: colors.border,
+      borderColor: colors.borderStrong,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -164,6 +164,6 @@ export const createStyles = (colors: ThemeColors) =>
     },
     emptyText: {
       fontSize: typography.sm,
-      color: colors.muted,
+      color: colors.foregroundMuted,
     },
   });

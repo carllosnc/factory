@@ -1,7 +1,6 @@
 import React, { useMemo } from 'react';
 import { View, ViewStyle, StyleProp } from 'react-native';
 
-import { colors as baseColors } from '../factory';
 import { useTheme } from '../ThemeContext';
 import { Text } from '../Text/Text';
 import { BADGE_SIZES, BadgeSize, createStyles } from './Badge.styles';
@@ -43,7 +42,7 @@ export const Badge = ({
   accessibilityLabel,
   testID,
 }: BadgeProps) => {
-  const { colors, isDark } = useTheme();
+  const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const sizeConfig = BADGE_SIZES[size];
 
@@ -51,55 +50,55 @@ export const Badge = ({
     switch (variant) {
       case 'primary':
         return {
-          pillBg: isDark ? baseColors.primary.t900 : baseColors.primary.t100,
-          pillText: isDark ? baseColors.primary.t200 : baseColors.primary.t700,
+          pillBg: colors.primarySubtle,
+          pillText: colors.primary,
           borderColor: 'transparent',
           solidBg: colors.primary,
           solidText: colors.onPrimary,
         };
       case 'success':
         return {
-          pillBg: isDark ? baseColors.success.t900 : baseColors.success.t100,
-          pillText: isDark ? baseColors.success.t200 : baseColors.success.t700,
+          pillBg: colors.successSubtle,
+          pillText: colors.success,
           borderColor: 'transparent',
           solidBg: colors.success,
-          solidText: baseColors.base.t50,
+          solidText: colors.onSuccess,
         };
       case 'warning':
         return {
-          pillBg: isDark ? baseColors.warning.t900 : baseColors.warning.t100,
-          pillText: isDark ? baseColors.warning.t200 : baseColors.warning.t700,
+          pillBg: colors.warningSubtle,
+          pillText: colors.warning,
           borderColor: 'transparent',
           solidBg: colors.warning,
-          solidText: baseColors.base.t950,
+          solidText: colors.onWarning,
         };
       case 'error':
         return {
-          pillBg: isDark ? baseColors.error.t900 : baseColors.error.t100,
-          pillText: isDark ? baseColors.error.t200 : baseColors.error.t700,
+          pillBg: colors.errorSubtle,
+          pillText: colors.error,
           borderColor: 'transparent',
           solidBg: colors.error,
-          solidText: baseColors.base.t50,
+          solidText: colors.onError,
         };
       case 'outline':
         return {
           pillBg: 'transparent',
           pillText: colors.foreground,
-          borderColor: colors.border,
+          borderColor: colors.borderStrong,
           solidBg: 'transparent',
           solidText: colors.foreground,
         };
       case 'default':
       default:
         return {
-          pillBg: colors.surfaceVariant,
+          pillBg: colors.surfaceSubtle,
           pillText: colors.foreground,
           borderColor: 'transparent',
           solidBg: colors.foreground,
-          solidText: isDark ? baseColors.base.t900 : baseColors.base.t50,
+          solidText: colors.foregroundInverted,
         };
     }
-  }, [variant, isDark, colors]);
+  }, [variant, colors]);
 
   if (dot) {
     return (

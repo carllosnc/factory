@@ -32,9 +32,9 @@ export const createStyles = (colors: ThemeColors, isDark: boolean) =>
       width: '100%',
       padding: SEGMENTED_TRACK_PADDING,
       borderRadius: rounded.lg, // 12px outer = 7px thumb + 4px padding + 1px border
-      backgroundColor: isDark ? colors.background : colors.surfaceVariant,
+      backgroundColor: colors.surfaceSubtle,
       borderWidth: 1,
-      borderColor: isDark ? colors.border : 'rgba(15, 23, 42, 0.06)',
+      borderColor: colors.border,
     },
     trackError: {
       borderWidth: 1.5,
@@ -46,11 +46,9 @@ export const createStyles = (colors: ThemeColors, isDark: boolean) =>
       bottom: SEGMENTED_TRACK_PADDING,
       left: SEGMENTED_TRACK_PADDING,
       borderRadius: 7, // Concentric: 12px outer - 4px padding - 1px border
-      backgroundColor: colors.surfaceLight,
+      backgroundColor: colors.surfaceElevated,
       borderWidth: 1,
-      borderColor: isDark
-        ? 'rgba(255, 255, 255, 0.08)'
-        : 'rgba(15, 23, 42, 0.06)',
+      borderColor: isDark ? colors.borderStrong : colors.border,
       shadowColor: '#0f172a',
       shadowOffset: { width: 0, height: 1 },
       shadowOpacity: isDark ? 0 : 0.08,
@@ -59,7 +57,7 @@ export const createStyles = (colors: ThemeColors, isDark: boolean) =>
     },
     thumbDisabled: {
       backgroundColor: colors.surface,
-      borderColor: isDark ? colors.border : 'rgba(15, 23, 42, 0.05)',
+      borderColor: colors.border,
       shadowOpacity: 0,
       elevation: 0,
     },
@@ -84,7 +82,7 @@ export const createStyles = (colors: ThemeColors, isDark: boolean) =>
     },
     label: {
       fontWeight: '500',
-      color: colors.muted,
+      color: colors.foregroundMuted,
     },
     activeLabel: {
       fontWeight: '600',

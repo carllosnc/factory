@@ -58,7 +58,7 @@ const TabButton = ({
     color: interpolateColor(
       progress.value,
       [0, 0.9, 1],
-      [colors.muted, colors.muted, colors.onPrimary]
+      [colors.foregroundMuted, colors.foregroundMuted, colors.onPrimary]
     ),
   }));
 
@@ -66,7 +66,7 @@ const TabButton = ({
     color: interpolateColor(
       progress.value,
       [0, 0.9, 1],
-      [colors.muted, colors.muted, colors.primary]
+      [colors.foregroundMuted, colors.foregroundMuted, colors.primary]
     ),
   }));
 

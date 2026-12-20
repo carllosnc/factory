@@ -8,7 +8,6 @@ import Animated, {
 } from 'react-native-reanimated';
 import { Feather } from '@expo/vector-icons';
 
-import { colors as baseColors } from '../factory';
 import { useTheme } from '../ThemeContext';
 import { Text } from '../Text/Text';
 import { Button } from '../Button/Button';
@@ -68,7 +67,7 @@ export const EmptyState = ({
   accessibilityLabel,
   testID,
 }: EmptyStateProps) => {
-  const { colors, isDark } = useTheme();
+  const { colors } = useTheme();
   const reducedMotion = useReducedMotion();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const sizeConfig = EMPTY_STATE_SIZES[size];
@@ -102,31 +101,25 @@ export const EmptyState = ({
     switch (variant) {
       case 'primary':
         return {
-          backgroundColor: isDark
-            ? baseColors.primary.t950
-            : baseColors.primary.t50,
-          borderColor: isDark
-            ? baseColors.primary.t800
-            : baseColors.primary.t200,
+          backgroundColor: colors.primarySubtle,
+          borderColor: colors.primary,
           iconColor: colors.primary,
         };
       case 'error':
         return {
-          backgroundColor: isDark
-            ? baseColors.error.t950
-            : baseColors.error.t50,
-          borderColor: isDark ? baseColors.error.t800 : baseColors.error.t200,
+          backgroundColor: colors.errorSubtle,
+          borderColor: colors.error,
           iconColor: colors.error,
         };
       case 'default':
       default:
         return {
-          backgroundColor: colors.surface,
+          backgroundColor: colors.surfaceSubtle,
           borderColor: colors.border,
-          iconColor: colors.muted,
+          iconColor: colors.foregroundMuted,
         };
     }
-  }, [variant, isDark, colors]);
+  }, [variant, colors]);
 
   const buttonSize = size === 'compact' ? 'sm' : 'md';
   const hasActions = Boolean(primaryAction || secondaryAction);

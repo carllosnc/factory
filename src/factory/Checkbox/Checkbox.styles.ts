@@ -22,7 +22,7 @@ export const createStyles = (colors: ThemeColors) => {
     },
     subtitle: {
       fontSize: 14,
-      color: colors.muted,
+      color: colors.foregroundMuted,
       marginTop: spacing.s2,
     },
     checkboxBase: {
@@ -30,7 +30,7 @@ export const createStyles = (colors: ThemeColors) => {
       height: 24,
       borderRadius: 6,
       borderWidth: 2,
-      borderColor: colors.border,
+      borderColor: colors.borderStrong,
       justifyContent: 'center',
       alignItems: 'center',
     },
@@ -43,7 +43,7 @@ export const createStyles = (colors: ThemeColors) => {
       height: 24,
       borderRadius: 12,
       borderWidth: 2,
-      borderColor: colors.border,
+      borderColor: colors.borderStrong,
       justifyContent: 'center',
       alignItems: 'center',
     },

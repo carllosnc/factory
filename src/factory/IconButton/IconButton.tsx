@@ -23,7 +23,6 @@ import * as Haptics from 'expo-haptics';
 import { styles as createStyles, BUTTON_SCALE_VALUE, ANIMATION_DURATION, iconButtonSizes, IconButtonSize } from './IconButton.styles';
 import { useTheme } from '../ThemeContext';
 import { Text } from '../Text/Text';
-import { colors as baseColors } from '../factory';
 
 interface IconButtonProps {
   icon: React.ReactNode;
@@ -104,25 +103,28 @@ export const IconButton = ({
     }
   };
 
-  const variantColor = useMemo(() => {
-    if (isOutline) return 'transparent';
+  const { variantColor, textColor } = useMemo(() => {
+    if (isOutline) {
+      return { variantColor: 'transparent', textColor: colors.primary };
+    }
     switch (variant) {
       case 'success':
-        return isDark ? baseColors.success.t900 : baseColors.success.t600;
+        return { variantColor: colors.success, textColor: colors.onSuccess };
       case 'error':
       case 'danger':
-        return isDark ? baseColors.error.t900 : baseColors.error.t600;
+        return { variantColor: colors.error, textColor: colors.onError };
       case 'info':
-        return isDark ? baseColors.primary.t900 : baseColors.primary.t600;
+        return { variantColor: colors.primary, textColor: colors.onPrimary };
       case 'base':
-        return isDark ? baseColors.base.t700 : baseColors.base.t500;
+        return {
+          variantColor: isDark ? colors.surfaceElevated : colors.foregroundMuted,
+          textColor: colors.onPrimary,
+        };
       case 'primary':
       default:
-        return isDark ? baseColors.primary.t500 : baseColors.primary.t600;
+        return { variantColor: colors.primary, textColor: colors.onPrimary };
     }
-  }, [variant, isDark, isOutline]);
-
-  const textColor = isOutline ? colors.primary : colors.foregroundInverted;
+  }, [variant, colors, isDark, isOutline]);
 
   const renderBadge = () => {
     if (!badge || loading) return null;
@@ -166,7 +168,7 @@ export const IconButton = ({
           },
           isOutline && {
             borderWidth: 1.5,
-            borderColor: colors.border,
+            borderColor: colors.borderStrong,
             backgroundColor: 'transparent',
           },
           disabled && { opacity: 0.5 },
