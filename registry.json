@@ -636,7 +636,8 @@
       ],
       "dependencies": [
         "@expo/vector-icons",
-        "expo-haptics"
+        "expo-haptics",
+        "react-native-reanimated"
       ],
       "exports": [
         "./Select/Select"
