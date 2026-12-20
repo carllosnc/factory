@@ -10,6 +10,8 @@ import Animated, {
   useSharedValue,
   useAnimatedStyle,
   withTiming,
+  Easing,
+  useReducedMotion,
 } from 'react-native-reanimated';
 import { Feather } from '@expo/vector-icons';
 
@@ -53,22 +55,39 @@ export const Chip = ({
   testID,
 }: ChipProps) => {
   const { colors } = useTheme();
+  const reducedMotion = useReducedMotion();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const sizeConfig = CHIP_SIZES[size];
   const scale = useSharedValue(1);
+  const pressOpacity = useSharedValue(1);
 
   const isInteractive = Boolean(onPress) && !disabled;
   const foregroundColor = selected ? colors.onPrimary : colors.foreground;
 
   const handlePressIn = () => {
     if (isInteractive) {
-      scale.value = withTiming(CHIP_PRESS_SCALE, { duration: CHIP_PRESS_DURATION });
+      if (reducedMotion) {
+        scale.value = 1;
+        pressOpacity.value = withTiming(0.85, { duration: 100 });
+      } else {
+        scale.value = withTiming(CHIP_PRESS_SCALE, {
+          duration: CHIP_PRESS_DURATION,
+          easing: Easing.out(Easing.ease),
+        });
+      }
     }
   };
 
   const handlePressOut = () => {
     if (isInteractive) {
-      scale.value = withTiming(1, { duration: CHIP_PRESS_DURATION });
+      if (reducedMotion) {
+        pressOpacity.value = withTiming(1, { duration: 100 });
+      } else {
+        scale.value = withTiming(1, {
+          duration: CHIP_PRESS_DURATION,
+          easing: Easing.out(Easing.ease),
+        });
+      }
     }
   };
 
@@ -92,6 +111,7 @@ export const Chip = ({
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],
+    opacity: pressOpacity.value,
   }));
 
   const content = (
@@ -137,11 +157,19 @@ export const Chip = ({
     </>
   );
 
+  const paddingLeft = leftIcon
+    ? Math.max(0, sizeConfig.paddingHorizontal - 2)
+    : sizeConfig.paddingHorizontal;
+  const paddingRight = onRemove
+    ? Math.max(0, sizeConfig.paddingHorizontal - 2)
+    : sizeConfig.paddingHorizontal;
+
   const containerStyle: StyleProp<ViewStyle> = [
     styles.container,
     {
       height: sizeConfig.height,
-      paddingHorizontal: sizeConfig.paddingHorizontal,
+      paddingLeft,
+      paddingRight,
     },
     selected && styles.selectedContainer,
     disabled && styles.disabled,

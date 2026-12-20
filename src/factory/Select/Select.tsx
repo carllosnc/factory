@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { Feather } from '@expo/vector-icons';
+import { useReducedMotion } from 'react-native-reanimated';
 
 import { useTheme } from '../ThemeContext';
 import { Text } from '../Text/Text';
@@ -73,6 +74,7 @@ export function Select<T = string>(props: SelectProps<T>) {
   } = props;
 
   const { colors } = useTheme();
+  const reducedMotion = useReducedMotion();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -150,9 +152,11 @@ export function Select<T = string>(props: SelectProps<T>) {
         accessibilityRole="combobox"
         accessibilityLabel={accessibilityLabel ?? label ?? placeholder}
         accessibilityState={{ expanded: isOpen, disabled }}
-        style={[
+        style={({ pressed }) => [
           styles.trigger,
           isOpen && styles.triggerFocused,
+          pressed && !disabled && styles.triggerPressed,
+          pressed && !disabled && !reducedMotion && { transform: [{ scale: 0.98 }] },
           error ? styles.triggerError : undefined,
           disabled && styles.triggerDisabled,
         ]}

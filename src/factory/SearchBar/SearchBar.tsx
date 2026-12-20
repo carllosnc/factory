@@ -14,6 +14,7 @@ import Animated, {
   useAnimatedStyle,
   withTiming,
   interpolate,
+  useReducedMotion,
 } from 'react-native-reanimated';
 import { Feather } from '@expo/vector-icons';
 
@@ -68,6 +69,7 @@ export const SearchBar = ({
   ...rest
 }: SearchBarProps) => {
   const { colors } = useTheme();
+  const reducedMotion = useReducedMotion();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const inputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
   const [isFocused, setIsFocused] = useState(false);
@@ -90,13 +92,23 @@ export const SearchBar = ({
 
   const clearAnimatedStyle = useAnimatedStyle(() => ({
     opacity: clearProgress.value,
-    transform: [{ scale: interpolate(clearProgress.value, [0, 1], [0.8, 1]) }],
+    transform: [
+      {
+        scale: reducedMotion
+          ? 1
+          : interpolate(clearProgress.value, [0, 1], [0.8, 1]),
+      },
+    ],
   }));
 
   const cancelAnimatedStyle = useAnimatedStyle(() => ({
     opacity: cancelProgress.value,
     transform: [
-      { translateX: interpolate(cancelProgress.value, [0, 1], [12, 0]) },
+      {
+        translateX: reducedMotion
+          ? 0
+          : interpolate(cancelProgress.value, [0, 1], [12, 0]),
+      },
     ],
   }));
 
@@ -177,7 +189,13 @@ export const SearchBar = ({
                   hitSlop={6}
                   accessibilityRole="button"
                   accessibilityLabel={clearAccessibilityLabel}
-                  style={styles.clearButton}
+                  style={({ pressed }) => [
+                    styles.clearButton,
+                    pressed &&
+                      (reducedMotion
+                        ? { opacity: 0.7 }
+                        : { opacity: 0.75, transform: [{ scale: 0.96 }] }),
+                  ]}
                   testID={testID ? `${testID}-clear` : 'searchbar-clear'}
                 >
                   <Feather name="x-circle" size={16} color={colors.muted} />
@@ -193,7 +211,13 @@ export const SearchBar = ({
               onPress={handleCancel}
               accessibilityRole="button"
               accessibilityLabel={cancelAccessibilityLabel ?? cancelLabel}
-              style={styles.cancelButton}
+              style={({ pressed }) => [
+                styles.cancelButton,
+                pressed &&
+                  (reducedMotion
+                    ? { opacity: 0.7 }
+                    : { opacity: 0.75, transform: [{ scale: 0.96 }] }),
+              ]}
               testID={testID ? `${testID}-cancel` : 'searchbar-cancel'}
             >
               <Text style={styles.cancelText}>{cancelLabel}</Text>

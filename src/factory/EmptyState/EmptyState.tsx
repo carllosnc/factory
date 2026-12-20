@@ -4,6 +4,7 @@ import Animated, {
   useSharedValue,
   useAnimatedStyle,
   withTiming,
+  useReducedMotion,
 } from 'react-native-reanimated';
 import { Feather } from '@expo/vector-icons';
 
@@ -68,23 +69,29 @@ export const EmptyState = ({
   testID,
 }: EmptyStateProps) => {
   const { colors, isDark } = useTheme();
+  const reducedMotion = useReducedMotion();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const sizeConfig = EMPTY_STATE_SIZES[size];
 
   const opacity = useSharedValue(animated ? 0 : 1);
-  const translateY = useSharedValue(animated ? 10 : 0);
+  const translateY = useSharedValue(animated && !reducedMotion ? 10 : 0);
 
   useEffect(() => {
     if (animated) {
-      opacity.value = withTiming(1, { duration: EMPTY_STATE_ENTRANCE_DURATION });
-      translateY.value = withTiming(0, {
-        duration: EMPTY_STATE_ENTRANCE_DURATION,
-      });
+      if (reducedMotion) {
+        translateY.value = 0;
+        opacity.value = withTiming(1, { duration: 150 });
+      } else {
+        opacity.value = withTiming(1, { duration: EMPTY_STATE_ENTRANCE_DURATION });
+        translateY.value = withTiming(0, {
+          duration: EMPTY_STATE_ENTRANCE_DURATION,
+        });
+      }
     } else {
       opacity.value = 1;
       translateY.value = 0;
     }
-  }, [animated]);
+  }, [animated, reducedMotion]);
 
   const animatedStyle = useAnimatedStyle(() => ({
     opacity: opacity.value,

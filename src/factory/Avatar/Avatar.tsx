@@ -63,7 +63,7 @@ export const Avatar = ({
   accessibilityLabel,
   testID,
 }: AvatarProps) => {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const [imageError, setImageError] = useState(false);
 
@@ -117,13 +117,26 @@ export const Avatar = ({
         ]}
       >
         {showImage && resolvedSource ? (
-          <Image
-            source={resolvedSource}
-            style={styles.image}
-            resizeMode="cover"
-            onError={() => setImageError(true)}
-            testID={testID ? `${testID}-image` : 'avatar-image'}
-          />
+          <>
+            <Image
+              source={resolvedSource}
+              style={styles.image}
+              resizeMode="cover"
+              onError={() => setImageError(true)}
+              testID={testID ? `${testID}-image` : 'avatar-image'}
+            />
+            <View
+              pointerEvents="none"
+              style={[
+                styles.imageOutline,
+                {
+                  borderColor: isDark
+                    ? 'rgba(255, 255, 255, 0.1)'
+                    : 'rgba(0, 0, 0, 0.1)',
+                },
+              ]}
+            />
+          </>
         ) : resolvedInitials ? (
           <Text
             style={[
@@ -171,7 +184,7 @@ export const AvatarGroup = ({
   accessibilityLabel,
   testID,
 }: AvatarGroupProps) => {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const sizeConfig = AVATAR_SIZES[size];
   const resolvedOverlap = overlap ?? Math.round(sizeConfig.dimension * 0.28);

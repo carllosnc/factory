@@ -34,33 +34,46 @@ export const createStyles = (colors: ThemeColors, isDark: boolean) =>
       justifyContent: 'center',
       gap: spacing.s5,
     },
-    cell: {
+    cellBox: {
       borderRadius: rounded.md,
       borderWidth: 1.5,
       borderColor: colors.border,
       backgroundColor: colors.surface,
-      textAlign: 'center',
-      fontWeight: '600',
-      color: colors.foreground,
-      fontVariant: ['tabular-nums'],
-      padding: 0,
+      alignItems: 'center',
+      justifyContent: 'center',
     },
-    cellFilled: {
+    cellBoxFilled: {
       backgroundColor: isDark ? colors.surface : colors.surfaceLight,
     },
-    cellFocused: {
+    cellBoxFocused: {
       borderWidth: 2,
       borderColor: colors.primary,
       backgroundColor: isDark
         ? 'rgba(59, 130, 246, 0.12)'
         : 'rgba(37, 99, 235, 0.08)',
     },
-    cellError: {
+    cellBoxError: {
       borderColor: colors.error,
+    },
+    cellBoxDisabled: {
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+    },
+    cellInput: {
+      width: '100%',
+      height: '100%',
+      textAlign: 'center',
+      fontWeight: '600',
+      color: colors.foreground,
+      fontVariant: ['tabular-nums'],
+      padding: 0,
+    },
+    cellInputError: {
       color: colors.error,
     },
-    cellDisabled: {
-      opacity: 0.45,
+    cellInputDisabled: {
+      color: colors.muted,
+      opacity: 0.6,
     },
     separator: {
       marginHorizontal: spacing.s2,

@@ -11,6 +11,7 @@ import Animated, {
   useSharedValue,
   useAnimatedStyle,
   withTiming,
+  useReducedMotion,
 } from 'react-native-reanimated';
 
 import { useTheme } from '../ThemeContext';
@@ -60,6 +61,7 @@ export const OtpInput = ({
   testID,
 }: OtpInputProps) => {
   const { colors, isDark } = useTheme();
+  const reducedMotion = useReducedMotion();
   const styles = useMemo(() => createStyles(colors, isDark), [colors, isDark]);
   const sizeConfig = OTP_SIZES[size];
   const cellCount = Math.max(1, length);
@@ -79,7 +81,7 @@ export const OtpInput = ({
   const shakeX = useSharedValue(0);
 
   useEffect(() => {
-    if (error) {
+    if (error && !reducedMotion) {
       shakeX.value = withTiming(-6, { duration: 60 }, () => {
         shakeX.value = withTiming(6, { duration: 60 }, () => {
           shakeX.value = withTiming(-4, { duration: 60 }, () => {
@@ -87,8 +89,10 @@ export const OtpInput = ({
           });
         });
       });
+    } else {
+      shakeX.value = 0;
     }
-  }, [error]);
+  }, [error, reducedMotion]);
 
   const rowAnimatedStyle = useAnimatedStyle(() => ({
     transform: [{ translateX: shakeX.value }],
@@ -198,41 +202,49 @@ export const OtpInput = ({
                   —
                 </Text>
               )}
-              <TextInput
-                ref={(node) => {
-                  inputRefs.current[index] = node;
-                }}
-                value={char}
-                onChangeText={(text) => handleChangeText(index, text)}
-                onKeyPress={(e) => handleKeyPress(index, e)}
-                onFocus={() => setFocusedIndex(index)}
-                onBlur={() =>
-                  setFocusedIndex((prev) => (prev === index ? null : prev))
-                }
-                editable={!disabled}
-                secureTextEntry={secure}
-                keyboardType={numericOnly ? 'number-pad' : 'default'}
-                textContentType="oneTimeCode"
-                autoComplete="sms-otp"
-                autoFocus={autoFocus && index === 0}
-                selectTextOnFocus
-                caretHidden={disabled}
-                accessibilityLabel={`Digit ${index + 1} of ${cellCount}`}
-                accessibilityState={{ disabled }}
+              <View
                 style={[
-                  styles.cell,
+                  styles.cellBox,
                   {
                     width: sizeConfig.width,
                     height: sizeConfig.height,
-                    fontSize: sizeConfig.fontSize,
                   },
-                  isFilled && styles.cellFilled,
-                  isFocused && styles.cellFocused,
-                  Boolean(error) && styles.cellError,
-                  disabled && styles.cellDisabled,
+                  isFilled && styles.cellBoxFilled,
+                  isFocused && styles.cellBoxFocused,
+                  Boolean(error) && styles.cellBoxError,
+                  disabled && styles.cellBoxDisabled,
                 ]}
-                testID={testID ? `${testID}-cell-${index}` : `otp-cell-${index}`}
-              />
+              >
+                <TextInput
+                  ref={(node) => {
+                    inputRefs.current[index] = node;
+                  }}
+                  value={char}
+                  onChangeText={(text) => handleChangeText(index, text)}
+                  onKeyPress={(e) => handleKeyPress(index, e)}
+                  onFocus={() => setFocusedIndex(index)}
+                  onBlur={() =>
+                    setFocusedIndex((prev) => (prev === index ? null : prev))
+                  }
+                  editable={!disabled}
+                  secureTextEntry={secure}
+                  keyboardType={numericOnly ? 'number-pad' : 'default'}
+                  textContentType="oneTimeCode"
+                  autoComplete="sms-otp"
+                  autoFocus={autoFocus && index === 0}
+                  selectTextOnFocus
+                  caretHidden={disabled}
+                  accessibilityLabel={`Digit ${index + 1} of ${cellCount}`}
+                  accessibilityState={{ disabled }}
+                  style={[
+                    styles.cellInput,
+                    { fontSize: sizeConfig.fontSize },
+                    Boolean(error) && styles.cellInputError,
+                    disabled && styles.cellInputDisabled,
+                  ]}
+                  testID={testID ? `${testID}-cell-${index}` : `otp-cell-${index}`}
+                />
+              </View>
             </React.Fragment>
           );
         })}

@@ -28,6 +28,10 @@ export const createStyles = (colors: ThemeColors) =>
     triggerFocused: {
       borderColor: colors.primary,
     },
+    triggerPressed: {
+      backgroundColor: colors.surfaceVariant,
+      opacity: 0.9,
+    },
     triggerError: {
       borderColor: colors.error,
     },

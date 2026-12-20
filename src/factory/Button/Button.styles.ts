@@ -31,7 +31,7 @@ export const styles = (colors: ThemeColors) => StyleSheet.create({
 export const ANIMATION_DURATION = {
   LOADING: 1000,
   FADE: 300,
-  SCALE: 100,
+  SCALE: 150,
 };
 
 export const BUTTON_SCALE_VALUE = 0.96;

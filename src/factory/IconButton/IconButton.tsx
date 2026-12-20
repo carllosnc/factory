@@ -12,6 +12,8 @@ import Animated, {
   useAnimatedStyle,
   useSharedValue,
   withTiming,
+  Easing,
+  useReducedMotion,
 } from 'react-native-reanimated';
 import {
   Canvas,
@@ -55,9 +57,11 @@ export const IconButton = ({
   loading = false,
 }: IconButtonProps) => {
   const { colors, isDark } = useTheme();
+  const reducedMotion = useReducedMotion();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const [layout, setLayout] = useState({ width: 0, height: 0 });
   const scale = useSharedValue(1);
+  const pressOpacity = useSharedValue(1);
 
   const sizeConfig = iconButtonSizes[size];
   const radius = sizeConfig.borderRadius;
@@ -65,6 +69,7 @@ export const IconButton = ({
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],
+    opacity: pressOpacity.value,
   }));
 
   const onLayout = (event: LayoutChangeEvent) => {
@@ -74,14 +79,29 @@ export const IconButton = ({
 
   const handlePressIn = () => {
     if (disabled || loading) return;
-    scale.value = withTiming(BUTTON_SCALE_VALUE, { duration: ANIMATION_DURATION.SCALE });
+    if (reducedMotion) {
+      scale.value = 1;
+      pressOpacity.value = withTiming(0.85, { duration: 100 });
+    } else {
+      scale.value = withTiming(BUTTON_SCALE_VALUE, {
+        duration: ANIMATION_DURATION.SCALE,
+        easing: Easing.out(Easing.ease),
+      });
+    }
     if (haptic) {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     }
   };
 
   const handlePressOut = () => {
-    scale.value = withTiming(1, { duration: ANIMATION_DURATION.SCALE });
+    if (reducedMotion) {
+      pressOpacity.value = withTiming(1, { duration: 100 });
+    } else {
+      scale.value = withTiming(1, {
+        duration: ANIMATION_DURATION.SCALE,
+        easing: Easing.out(Easing.ease),
+      });
+    }
   };
 
   const variantColor = useMemo(() => {

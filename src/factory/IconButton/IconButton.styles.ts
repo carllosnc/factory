@@ -80,7 +80,7 @@ export const styles = (colors: ThemeColors) => StyleSheet.create({
 });
 
 export const ANIMATION_DURATION = {
-  SCALE: 100,
+  SCALE: 150,
 };
 
-export const BUTTON_SCALE_VALUE = 0.95;
+export const BUTTON_SCALE_VALUE = 0.96;

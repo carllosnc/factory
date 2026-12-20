@@ -10,6 +10,8 @@ import Animated, {
   useSharedValue,
   useAnimatedStyle,
   withTiming,
+  Easing,
+  useReducedMotion,
 } from 'react-native-reanimated';
 
 import { rounded, RoundedScale } from '../factory';
@@ -74,20 +76,37 @@ export const Card = ({
   testID,
 }: CardProps) => {
   const { colors, isDark } = useTheme();
+  const reducedMotion = useReducedMotion();
   const styles = useMemo(() => createStyles(colors, isDark), [colors, isDark]);
   const scale = useSharedValue(1);
+  const pressOpacity = useSharedValue(1);
 
   const radius = rounded[roundedToken];
 
   const handlePressIn = () => {
     if (!disabled && onPress) {
-      scale.value = withTiming(CARD_PRESS_SCALE, { duration: CARD_PRESS_DURATION });
+      if (reducedMotion) {
+        scale.value = 1;
+        pressOpacity.value = withTiming(0.85, { duration: 100 });
+      } else {
+        scale.value = withTiming(CARD_PRESS_SCALE, {
+          duration: CARD_PRESS_DURATION,
+          easing: Easing.out(Easing.ease),
+        });
+      }
     }
   };
 
   const handlePressOut = () => {
     if (!disabled && onPress) {
-      scale.value = withTiming(1, { duration: CARD_PRESS_DURATION });
+      if (reducedMotion) {
+        pressOpacity.value = withTiming(1, { duration: 100 });
+      } else {
+        scale.value = withTiming(1, {
+          duration: CARD_PRESS_DURATION,
+          easing: Easing.out(Easing.ease),
+        });
+      }
     }
   };
 
@@ -102,6 +121,7 @@ export const Card = ({
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],
+    opacity: pressOpacity.value,
   }));
 
   const containerStyles: StyleProp<ViewStyle> = [
