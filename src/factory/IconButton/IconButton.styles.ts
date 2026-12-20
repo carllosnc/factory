@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 import { spacing, ThemeColors, typography } from '../factory';
 
 export const iconButtonSizes = {
@@ -77,6 +77,7 @@ export const styles = (colors: ThemeColors) => StyleSheet.create({
     color: colors.onError,
     fontSize: 11,
     fontWeight: 'bold',
+    fontFamily: Platform.OS === 'android' ? 'sans-serif-black' : undefined,
     textAlign: 'center',
     includeFontPadding: false,
     transform: [{ translateY: -0.5 }],
