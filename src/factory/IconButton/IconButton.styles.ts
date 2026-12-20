@@ -76,7 +76,7 @@ export const styles = (colors: ThemeColors) => StyleSheet.create({
   badgeText: {
     color: colors.onError,
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: 'bold',
     textAlign: 'center',
     includeFontPadding: false,
     transform: [{ translateY: -0.5 }],
