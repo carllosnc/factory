@@ -32,9 +32,9 @@ export const createStyles = (colors: ThemeColors, isDark: boolean) =>
       width: '100%',
       padding: SEGMENTED_TRACK_PADDING,
       borderRadius: rounded.lg, // 12px outer = 7px thumb + 4px padding + 1px border
-      backgroundColor: isDark ? colors.surfaceLight : colors.surface,
+      backgroundColor: isDark ? colors.background : colors.surfaceVariant,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: isDark ? colors.border : 'rgba(15, 23, 42, 0.06)',
     },
     trackError: {
       borderWidth: 1.5,
@@ -46,17 +46,20 @@ export const createStyles = (colors: ThemeColors, isDark: boolean) =>
       bottom: SEGMENTED_TRACK_PADDING,
       left: SEGMENTED_TRACK_PADDING,
       borderRadius: 7, // Concentric: 12px outer - 4px padding - 1px border
-      backgroundColor: isDark ? colors.surface : colors.surfaceLight,
-      borderWidth: isDark ? 1 : 0,
-      borderColor: isDark ? colors.border : 'transparent',
+      backgroundColor: colors.surfaceLight,
+      borderWidth: 1,
+      borderColor: isDark
+        ? 'rgba(255, 255, 255, 0.08)'
+        : 'rgba(15, 23, 42, 0.06)',
       shadowColor: '#0f172a',
       shadowOffset: { width: 0, height: 1 },
       shadowOpacity: isDark ? 0 : 0.08,
       shadowRadius: 3,
-      elevation: isDark ? 0 : 1,
+      elevation: isDark ? 0 : 2,
     },
     thumbDisabled: {
-      backgroundColor: isDark ? colors.surfaceVariant : colors.surfaceLight,
+      backgroundColor: colors.surface,
+      borderColor: isDark ? colors.border : 'rgba(15, 23, 42, 0.05)',
       shadowOpacity: 0,
       elevation: 0,
     },
