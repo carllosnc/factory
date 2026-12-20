@@ -76,11 +76,12 @@ export const styles = (colors: ThemeColors) => StyleSheet.create({
   badgeText: {
     color: colors.onError,
     fontSize: 10,
-    lineHeight: 10,
+    lineHeight: 13,
     fontWeight: '700',
     textAlign: 'center',
     includeFontPadding: false,
     textAlignVertical: 'center',
+    paddingBottom: 1,
   },
 });
 
